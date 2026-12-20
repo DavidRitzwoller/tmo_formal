@@ -1,4 +1,4 @@
-import TMO.Asymptotics
+import TMO.AuxiliaryScales
 import ELU.Probability.GaussianProduct
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.NormNum
@@ -109,5 +109,25 @@ theorem array_rates : EndpointRates array atTop := by
     field_simp
   · simp only [array_target, one_div, inv_inv]
     exact hl
+
+-- Conditioning changes neither the trace nor the Frobenius scale when
+-- the primary is independent of every auxiliary.
+example (n d : ℕ) (hn : 3 ≤ n) :
+    ∑ j, (independent n d hn).θ j = (d : ℝ) := by
+  rw [Model.θ_trace]
+  simp [independent, identityFactor,
+    fun j : Fin d ↦ (Fin.succ_ne_zero j).symm]
+
+example (n d : ℕ) (hn : 3 ≤ n) (hd : 0 < d) :
+    (independent n d hn).auxRatio = 1 := by
+  let M := independent n d hn
+  have he : (∑ j, M.θ j ^ 2) = M.blockSq := by
+    unfold Model.θ
+    rw [sum_eigenvalues_sq]
+    simp [Model.blockSq, Model.auxCov, residualCov, M, independent, identityFactor,
+      Matrix.one_apply, fun j : Fin d ↦ (Fin.succ_ne_zero j).symm]
+  have hp : 0 < M.blockSq := he ▸ M.θ_sq_pos hd
+  change M.auxRatio = _
+  rw [M.auxRatio_eq hd, he, div_self (Real.sqrt_pos.mpr hp).ne']
 
 end IndependentExample

@@ -14,3 +14,5 @@ public import TMO.Oracle
 public import TMO.Projection
 public import TMO.ScreeningContinuity
 public import TMO.Asymptotics
+public import TMO.AuxiliaryScales
+public import TMO.ConditionalScreening
