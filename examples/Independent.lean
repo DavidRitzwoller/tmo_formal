@@ -1,4 +1,4 @@
-import TMO.AuxiliaryScales
+import TMO.UnconditionalRate
 import ELU.Probability.GaussianProduct
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.NormNum
