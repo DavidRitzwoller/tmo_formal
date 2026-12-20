@@ -1,4 +1,5 @@
 import TMO.Reparametrization
+import TMO.BiasRates
 import ELU.Probability.GaussianProduct
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.NormNum
@@ -135,5 +136,21 @@ example (η : ℝ) (hη : 0 < η) :
     Tendsto (fun t ↦ (array.law t).endpoint η / (array.law t).endpointScale η)
       atTop (𝓝 1) :=
   reparametrization.2 array_rates η hη
+
+-- At index one, the first term is the projection limit already
+-- checked above. The second term equals the reciprocal square root.
+theorem array_bias_rates : BiasRates array atTop 1 := by
+  have hn : Tendsto (fun t ↦ (array.n t : ℝ)) atTop atTop :=
+    tendsto_natCast_atTop_atTop.comp array_rates.units
+  have hs : Tendsto (fun t ↦ (array.s t : ℝ) * √(array.d t) / array.n t) atTop (𝓝 0) := by
+    apply ((Real.tendsto_sqrt_atTop.comp hn).const_div_atTop 1).congr'
+    filter_upwards with t
+    have ht : 0 < (array.n t : ℝ) := by simp [array]; positivity
+    change 1 / √(array.n t) = ((1 : ℕ) : ℝ) * √(array.n t) / array.n t
+    rw [Nat.cast_one, one_mul]
+    field_simp
+    rw [Real.sq_sqrt ht.le]
+  refine ⟨array_rates.toGrowth, ?_⟩
+  simpa only [one_add_one_eq_two, Real.rpow_two, add_zero] using array_rates.projection.add hs
 
 end IndependentExample

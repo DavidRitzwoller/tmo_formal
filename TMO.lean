@@ -26,3 +26,8 @@ public import TMO.PrimaryEvent
 public import TMO.PrimaryPerturbation
 public import TMO.NullProjection
 public import TMO.Reparametrization
+public import TMO.ExactBias
+public import TMO.BiasAggregation
+public import TMO.BiasRates
+public import TMO.BiasComponents
+public import TMO.BiasReduction
