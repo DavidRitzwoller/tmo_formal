@@ -20,3 +20,9 @@ public import TMO.ProjectionEvent
 public import TMO.ProjectionStability
 public import TMO.ConditionalRate
 public import TMO.UnconditionalRate
+public import TMO.CenteredBounds
+public import TMO.PrimaryTails
+public import TMO.PrimaryEvent
+public import TMO.PrimaryPerturbation
+public import TMO.NullProjection
+public import TMO.Reparametrization

@@ -3,10 +3,12 @@
     "number": "Lemma 4.1",
     "title": "Reparametrization",
     "source": "lem: selected set characterization",
-    "status": "open",
-    "file": null,
-    "theorem": null,
-    "examples": []
+    "status": "closed",
+    "file": "TMO/Reparametrization.lean",
+    "theorem": "reparametrization",
+    "examples": [
+      "examples/Independent.lean"
+    ]
   },
   {
     "number": "Lemma 4.2",

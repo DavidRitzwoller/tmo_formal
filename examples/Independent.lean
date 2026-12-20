@@ -1,4 +1,4 @@
-import TMO.UnconditionalRate
+import TMO.Reparametrization
 import ELU.Probability.GaussianProduct
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.NormNum
@@ -77,7 +77,7 @@ example (n d : ℕ) (hn : 3 ≤ n) (δ : ℝ) :
 example (η : ℝ) (hη : 0 ≤ η) :
     let M := independent 3 2 (by decide)
     (M.thresholds η).Nonempty ∧ M.thresholds η = Set.Ici (M.endpoint η) :=
-  Model.reparametrization_ray _ (by decide) (by decide) hη
+  reparametrization.{0}.1 (independent 3 2 (by decide)) (by decide) (by decide) η hη
 
 open Filter Real
 open scoped Topology
@@ -129,5 +129,11 @@ example (n d : ℕ) (hn : 3 ≤ n) (hd : 0 < d) :
   have hp : 0 < M.blockSq := he ▸ M.θ_sq_pos hd
   change M.auxRatio = _
   rw [M.auxRatio_eq hd, he, div_self (Real.sqrt_pos.mpr hp).ne']
+
+-- Every fixed positive index, with no upper bound on it.
+example (η : ℝ) (hη : 0 < η) :
+    Tendsto (fun t ↦ (array.law t).endpoint η / (array.law t).endpointScale η)
+      atTop (𝓝 1) :=
+  reparametrization.2 array_rates η hη
 
 end IndependentExample
