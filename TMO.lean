@@ -13,3 +13,4 @@ public import TMO.Thresholds
 public import TMO.Oracle
 public import TMO.Projection
 public import TMO.ScreeningContinuity
+public import TMO.Asymptotics

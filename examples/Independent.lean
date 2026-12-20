@@ -1,4 +1,4 @@
-import TMO.ScreeningContinuity
+import TMO.Asymptotics
 import ELU.Probability.GaussianProduct
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.NormNum
@@ -78,5 +78,36 @@ example (η : ℝ) (hη : 0 ≤ η) :
     let M := independent 3 2 (by decide)
     (M.thresholds η).Nonempty ∧ M.thresholds η = Set.Ici (M.endpoint η) :=
   Model.reparametrization_ray _ (by decide) (by decide) hη
+
+open Filter Real
+open scoped Topology
+
+noncomputable def array : ModelArray bounds ℕ where
+  n t := t + 3
+  d t := t + 3
+  s _ := 1
+  law t := independent (t + 3) (t + 3) (by omega)
+
+theorem array_target (t : ℕ) : (array.law t).V = 1 / (array.n t : ℝ) :=
+  le_antisymm (Model.target_bounds _).2 (Model.target_bounds _).1
+
+-- An array with linearly many independent outcomes satisfies all three
+-- endpoint conditions. Both logarithmic conditions reduce to log n / n.
+theorem array_rates : EndpointRates array atTop := by
+  have hn : Tendsto array.n atTop atTop := tendsto_add_atTop_nat 3
+  have hc : Tendsto (fun t ↦ (array.n t : ℝ)) atTop atTop :=
+    tendsto_natCast_atTop_atTop.comp hn
+  have hl : Tendsto (fun t ↦ log (array.n t : ℝ) / array.n t) atTop (𝓝 0) :=
+    isLittleO_log_id_atTop.tendsto_div_nhds_zero.comp hc
+  refine ⟨⟨hn, hn⟩, ?_, ?_, ?_⟩
+  · simpa only [array, Nat.cast_one] using hc.const_div_atTop 1
+  · apply hl.congr'
+    filter_upwards with t
+    have ht : 0 < (array.n t : ℝ) := by simp [array]; positivity
+    rw [array_target, one_div, inv_inv]
+    change _ = (array.n t : ℝ) * _ * _
+    field_simp
+  · simp only [array_target, one_div, inv_inv]
+    exact hl
 
 end IndependentExample

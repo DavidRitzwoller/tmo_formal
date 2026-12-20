@@ -30,3 +30,9 @@ The [registry](../registry/results.json) distinguishes open statements from prov
 [ScreeningContinuity](../TMO/ScreeningContinuity.lean) proves `lem: feasible screening continuity` for every ordered pair. The proof tests a single rotated Gaussian product for atoms. ELU handles zero residual variance as the square of a Gaussian, and positive residual variance by conditioning on the first factor. The remaining products are independent. The final step integrates the conditional assertion over the primary vector and applies continuity of the absolute tails.
 
 `Model.reparametrization_ray` proves the nonempty closed ray with the actual infimum as left endpoint, including index zero. The [independent example](../examples/Independent.lean) applies it at three units and two auxiliaries. Part (ii) remains open.
+
+### Lemma 4.1(ii)
+
+[Asymptotics](../TMO/Asymptotics.lean) defines an array of admissible laws with common bounds and separately varying dimensions. The three limits in `EndpointRates` retain both logarithmic factors. The [independent example](../examples/Independent.lean) verifies them for an array with as many auxiliaries as units.
+
+`Growth.endpoint_of_moderate` applies the lower and upper comparisons in the proof of `lem: selected set characterization` to the actual ray of part (i). The remaining input `ModelArray.NullModerate` requires the logarithmic probability estimate uniformly over all null pairs for each fixed positive threshold multiplier.
