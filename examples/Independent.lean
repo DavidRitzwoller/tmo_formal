@@ -1,4 +1,4 @@
-import TMO.Thresholds
+import TMO.ScreeningContinuity
 import ELU.Probability.GaussianProduct
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.NormNum
@@ -71,5 +71,12 @@ example (n d : ℕ) (hn : 3 ≤ n) :
 example (n d : ℕ) (hn : 3 ≤ n) (δ : ℝ) :
     MemLp (fun Y ↦ estimate Y 0 δ) 2 (independent n d hn).P :=
   Model.memLp_estimate _ _ _
+
+-- The finite conclusion includes the three-unit boundary and permits a
+-- nonnegative real index, with the actual infimum as the left endpoint.
+example (η : ℝ) (hη : 0 ≤ η) :
+    let M := independent 3 2 (by decide)
+    (M.thresholds η).Nonempty ∧ M.thresholds η = Set.Ici (M.endpoint η) :=
+  Model.reparametrization_ray _ (by decide) (by decide) hη
 
 end IndependentExample

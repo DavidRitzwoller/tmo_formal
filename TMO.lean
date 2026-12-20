@@ -10,3 +10,6 @@ public import TMO.Model
 public import TMO.Moments
 public import TMO.Risk
 public import TMO.Thresholds
+public import TMO.Oracle
+public import TMO.Projection
+public import TMO.ScreeningContinuity
