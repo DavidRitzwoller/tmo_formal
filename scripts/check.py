@@ -1,0 +1,143 @@
+#!/usr/bin/env python3
+"""Validate the public proof index and run Lean verification."""
+
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import sys
+import tomllib
+
+ROOT = Path(__file__).resolve().parents[1]
+PINS = {
+    "ELU": "1c651490e73a8eb28e69778e9ff9f364395c9946",
+    "mathlib": "b19a33db3379b26e9dd8e640ee93c4f0548fca0a",
+}
+
+
+def run(*args: str, cwd: Path = None, env_updates: dict = None,
+        reject_lean_warnings: bool = False) -> None:
+    print("+ " + " ".join(args), flush=True)
+    env = os.environ.copy()
+    env.setdefault("LEAN_NUM_THREADS", "1")
+    env.update(env_updates or {})
+    if not reject_lean_warnings:
+        subprocess.run(args, cwd=cwd or ROOT, env=env, check=True)
+        return
+    completed = subprocess.run(args, cwd=cwd or ROOT, env=env, text=True,
+                               stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+    print(completed.stdout, end="", flush=True)
+    completed.check_returncode()
+    for line in completed.stdout.splitlines():
+        try:
+            diagnostic = json.loads(line)
+        except ValueError:
+            continue
+        if isinstance(diagnostic, dict) and diagnostic.get("severity") in {"warning", "error"}:
+            raise RuntimeError("Lean emitted a warning or error diagnostic during direct compilation")
+
+
+def check_pins(root):
+    config = tomllib.loads((root / "lakefile.toml").read_text())
+    manifest = json.loads((root / "lake-manifest.json").read_text())
+    if config["name"] != "TMO" or config["version"] != "0.0.1":
+        raise ValueError("Unexpected library name or version")
+    if (root / "lean-toolchain").read_text().strip() != "leanprover/lean4:v4.37.0":
+        raise ValueError("Unexpected Lean toolchain")
+    requirements = {r["name"]: r["rev"] for r in config["require"]}
+    if requirements != PINS or len(config["require"]) != len(PINS):
+        raise ValueError("Check the ELU and Mathlib pins")
+    for name, ref in PINS.items():
+        matches = [r for r in manifest["packages"] if r["name"] == name]
+        if len(matches) != 1 or matches[0]["type"] != "git" or matches[0]["rev"] != ref:
+            raise ValueError(f"Unexpected manifest revision for {name}")
+
+
+def check_modules(root):
+    files = sorted((root / "TMO").rglob("*.lean"))
+    modules = {".".join(p.relative_to(root).with_suffix("").parts) for p in files}
+    imports = re.findall(r"^public import (TMO\.[\w.]+)$",
+                         (root / "TMO.lean").read_text(), re.M)
+    if not modules or len(imports) != len(modules) or set(imports) != modules:
+        raise ValueError("Root imports must cover each library module exactly once")
+    return len(files)
+
+
+def check_results(root):
+    results = json.loads((root / "registry/results.json").read_text())
+    labels = ["Lemma 4.1", "Lemma 4.2", "Lemma 4.3", "Theorem 4.1",
+              "Theorem 4.2", "Theorem 5.1", "Theorem 5.2"]
+    if [item["number"] for item in results] != labels:
+        raise ValueError("Missing or misnumbered result")
+    names = [item["theorem"] for item in results if item["theorem"]]
+    if len(set(names)) != len(names):
+        raise ValueError("Duplicate theorem")
+    readme = (root / "README.md").read_text()
+    for item in results:
+        path = item["file"]
+        name = item["theorem"]
+        number = item["number"]
+        if item["status"] == "open":
+            if path or name or item["examples"] or f'| {number} | {item["title"]} | Open |' not in readme:
+                raise ValueError(f"Unexpected endpoint or status for {number}")
+            continue
+        if item["status"] != "closed" or not item["examples"] or not path or not name:
+            raise ValueError(f"Incomplete endpoint for {number}")
+        if not re.fullmatch(r"TMO/(?:[A-Za-z0-9_]+/)*[A-Za-z0-9_]+[.]lean", path):
+            raise ValueError("Invalid result file")
+        matches = [i for i, line in enumerate((root / path).read_text().splitlines(), 1)
+                   if re.match(r"^theorem " + re.escape(name) + r"\b", line)]
+        if len(matches) != 1 or f"[{number}]({path}#L{matches[0]})" not in readme:
+            raise ValueError(f"Broken proof link for {number} ({name})")
+        for example in item["examples"]:
+            if not (root / example).is_file():
+                raise ValueError(f"Missing example for {number}")
+    for doc in [root / "README.md", *root.glob("docs/**/*.md")]:
+        for target in re.findall(r"\]\((?!https?://)([^)#]+)", doc.read_text()):
+            resolved = (doc.parent / target).resolve()
+            if not resolved.is_relative_to(root.resolve()) or not resolved.exists():
+                raise ValueError(f"Broken local link in {doc.name} to {target}")
+
+
+def inventory():
+    check_pins(ROOT)
+    count = check_modules(ROOT)
+    check_results(ROOT)
+    print(f"PASS: {count} modules, seven result entries and pinned dependencies.", flush=True)
+
+
+def acceptance(*, integration: bool) -> None:
+    lake = shutil.which("lake") or str(Path.home() / ".elan/bin/lake")
+    run(sys.executable, "-m", "unittest", "discover", "-s", "tests")
+    inventory()
+    run(lake, "build", "--wfail")
+    # The installed dependency is pinned independently of any neighboring checkout.
+    elu = ROOT / ".lake/packages/ELU"
+    if subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=elu, text=True).strip() != PINS["ELU"]:
+        raise RuntimeError("Unexpected ELU checkout")
+    if subprocess.check_output(["git", "status", "--porcelain"], cwd=elu):
+        raise RuntimeError("ELU has local edits")
+    if not integration:
+        # Run the standalone ELU suite against the shared dependency cache.
+        packages = elu / ".lake/packages"
+        if not packages.exists():
+            packages.parent.mkdir(parents=True, exist_ok=True)
+            packages.symlink_to(ROOT / ".lake/packages", target_is_directory=True)
+        run(sys.executable, "scripts/check.py", cwd=elu)
+    for path in [ROOT / "scripts/Audit.lean",
+                 *sorted((ROOT / "examples").rglob("*.lean"))]:
+        run(lake, "env", "lean", "--json", "-DwarningAsError=true",
+            str(path.relative_to(ROOT)), reject_lean_warnings=True)
+    run(lake, "env", "leanchecker", "TMO")
+    pending = [entry["number"] for entry in json.loads((ROOT / "registry/results.json").read_text())
+               if entry["status"] != "closed"]
+    if pending:
+        raise RuntimeError(f"Open results prevent acceptance: {pending}")
+    print("PASS: TMO axiom audit, examples and kernel replay.", flush=True)
+
+
+if __name__ == "__main__":
+    from workflow import cli
+    cli(ROOT, "TMO", run, acceptance, inventory)

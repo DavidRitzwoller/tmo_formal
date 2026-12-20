@@ -1,1 +1,17 @@
-# tmo_formal
+# TMO
+
+Lean formalization of the main results of *Using Multiple Outcomes to Adjust Standard Errors for Spatial Correlation*.
+
+## Proofs
+
+| Result | Statement | Status |
+|---|---|---|
+| Lemma 4.1 | Reparametrization | Open |
+| Lemma 4.2 | Bias Approximation | Open |
+| Lemma 4.3 | Standard Deviation Bound | Open |
+| Theorem 4.1 | Risk Approximation | Open |
+| Theorem 4.2 | Minimax Optimality | Open |
+| Theorem 5.1 | Consistent Regret Minimization | Open |
+| Theorem 5.2 | Endpoint Estimation Consistency | Open |
+
+[Result guide](docs/RESULTS.md) · [Verification](docs/VERIFICATION.md) · [Registry](registry/results.json)

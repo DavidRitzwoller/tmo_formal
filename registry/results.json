@@ -1,0 +1,65 @@
+[
+  {
+    "number": "Lemma 4.1",
+    "title": "Reparametrization",
+    "source": "lem: selected set characterization",
+    "status": "open",
+    "file": null,
+    "theorem": null,
+    "examples": []
+  },
+  {
+    "number": "Lemma 4.2",
+    "title": "Bias Approximation",
+    "source": "lem: bias decomposition",
+    "status": "open",
+    "file": null,
+    "theorem": null,
+    "examples": []
+  },
+  {
+    "number": "Lemma 4.3",
+    "title": "Standard Deviation Bound",
+    "source": "lem: variance bound",
+    "status": "open",
+    "file": null,
+    "theorem": null,
+    "examples": []
+  },
+  {
+    "number": "Theorem 4.1",
+    "title": "Risk Approximation",
+    "source": "thm: risk approximation",
+    "status": "open",
+    "file": null,
+    "theorem": null,
+    "examples": []
+  },
+  {
+    "number": "Theorem 4.2",
+    "title": "Minimax Optimality",
+    "source": "thm: constrained minimax lower bound",
+    "status": "open",
+    "file": null,
+    "theorem": null,
+    "examples": []
+  },
+  {
+    "number": "Theorem 5.1",
+    "title": "Consistent Regret Minimization",
+    "source": "thm: relative bias regret",
+    "status": "open",
+    "file": null,
+    "theorem": null,
+    "examples": []
+  },
+  {
+    "number": "Theorem 5.2",
+    "title": "Endpoint Estimation Consistency",
+    "source": "thm: threshold choice",
+    "status": "open",
+    "file": null,
+    "theorem": null,
+    "examples": []
+  }
+]
