@@ -6,3 +6,7 @@ Authors: David Ritzwoller
 module
 
 public import TMO.Estimator
+public import TMO.Model
+public import TMO.Moments
+public import TMO.Risk
+public import TMO.Thresholds
