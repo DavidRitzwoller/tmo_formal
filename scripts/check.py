@@ -12,7 +12,7 @@ import tomllib
 
 ROOT = Path(__file__).resolve().parents[1]
 PINS = {
-    "ELU": "6861a389419e36b12ebc07233e25580a952706bd",
+    "ELU": "1819c55764481f08502362e64146576186c93893",
     "mathlib": "b19a33db3379b26e9dd8e640ee93c4f0548fca0a",
 }
 

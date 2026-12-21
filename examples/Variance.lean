@@ -1,3 +1,4 @@
+import TMO.FourRowMoments
 import TMO.RepeatedContribution
 import TMO.DiagonalRate
 import Mathlib.Tactic.FieldSimp
@@ -115,3 +116,13 @@ example {b : Bounds} {n d s : ℕ} (M : Model b n d s) (h : VarianceRegime M)
   rw [Model.conditionalRate, Real.rpow_one, one_add_one_eq_two, Real.rpow_two] at ht
   rw [div_le_iff₀ (sq_pos_of_pos M.target_pos)]
   exact ht.trans_eq (by ring)
+
+-- When the centered cross block vanishes, the linear term disappears.
+example {b : Bounds} {n d s : ℕ} (M : Model b n d s) (h : VarianceRegime M) (δ : ℝ)
+    {i j k l : Fin n} (hd : fourDistinct i j k l)
+    (hz : pairCross M.centeredCov i j k l = 0) :
+    |M.clippedTerm δ i j k l| ≤ 32 * b.crossFactor * (b.blockSecond * M.V ^ 2) := by
+  have ht := M.four_row_weighted h hd δ
+  unfold Model.fourCoefficient at ht
+  rw [hz] at ht
+  simpa [crossSize] using ht

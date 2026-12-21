@@ -22,4 +22,4 @@ name = "TMO"
 [[require]]
 name = "ELU"
 git = "git@github.com:DavidRitzwoller/EconometricsLeanUtilities.git"
-rev = "6861a389419e36b12ebc07233e25580a952706bd"
+rev = "1819c55764481f08502362e64146576186c93893"

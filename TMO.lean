@@ -97,3 +97,7 @@ public import TMO.TripleAggregate
 public import TMO.ConditionalVarianceRate
 public import TMO.TripleRate
 public import TMO.RepeatedContribution
+public import TMO.FourRowBlock
+public import TMO.FourRowBounds
+public import TMO.FourRowChange
+public import TMO.FourRowMoments
