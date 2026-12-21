@@ -6,8 +6,8 @@ Authors: David Ritzwoller
 module
 
 public import TMO.Regret.FeasibleTransfer.RepeatedIndices.TransferCoefficient
-public import ELU.Algebra.EqualPairBound
-public import ELU.Algebra.SparseTriple
+public import TMO.Shared.PairSums.EqualPairBound
+public import TMO.Shared.PairSums.SparseTriple
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring

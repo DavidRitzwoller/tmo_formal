@@ -8,7 +8,7 @@ module
 public import TMO.Variance.PopulationOracle.PopulationVariance
 public import TMO.Bias.RarePairs.RareReference
 public import TMO.Bias.Decomposition.BiasAggregation
-public import ELU.Probability.GaussianBlocks
+public import ELU.Probability.Gaussian.Arrays.GaussianBlocks
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 

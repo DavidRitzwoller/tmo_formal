@@ -6,7 +6,7 @@ Authors: David Ritzwoller
 module
 
 public import TMO.Regret.FeasibleTransfer.TransferRegime
-public import ELU.Probability.GramSelectionBound
+public import TMO.Regret.FeasibleTransfer.RepeatedIndices.GramSelectionBound
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
@@ -49,7 +49,8 @@ theorem Model.transfer_diagonal (h : TransferRegime M) (hδ : δ ≤ b.c / 4)
     linarith [M.aux_trace_lower, mul_le_mul_of_nonneg_right hδ (Nat.cast_nonneg (α := ℝ) d)]
   have hi : i ∈ pairRows i i k l := by simp [pairRows]
   have := b.lower
-  have hh := M.population_regression.1.gram_selection_quadratic M.aux_posDef.1 b.upper
+  have hh := TMO.GaussianArray.gram_selection_quadratic
+    M.population_regression.1 M.aux_posDef.1 b.upper
     (fun j ↦ (M.θ_bounds j).2) (M.units.diagonal i) (M.loadMax_removal hi hi Y)
     ((by positivity : 0 ≤ d * b.c).trans M.aux_trace_lower) ht hu
   refine (M.changeCov_crossing δ i i k l _).trans ?_
@@ -75,7 +76,8 @@ theorem Model.transfer_off (h : TransferRegime M) (hij : i ≠ j) (δ : ℝ) (k 
     rw [← sq, sq_abs] at hs
     linarith [M.units.abs_le_off hij]
   have he := h.trace_tail.trans (pow_le_of_le_one M.target_pos.le h.target (by decide))
-  have hh := M.population_regression.1.gram_selection_linear M.units.psd M.aux_posDef b.lower
+  have hh := TMO.GaussianArray.gram_selection_linear
+    M.population_regression.1 M.units.psd M.aux_posDef b.lower
     b.upper (fun j ↦ (M.θ_bounds j).2) M.aux_lower h.outcomes h.log (M.units.diagonal i)
     (M.units.diagonal j) hn M.target_pos (M.loadMax_lower i j k l Y)
     (M.loadMax_removal hi hi Y) (M.loadMax_removal hi hj Y) (M.loadMax_removal hj hj Y)

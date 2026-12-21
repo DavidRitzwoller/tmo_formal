@@ -6,7 +6,7 @@ Authors: David Ritzwoller
 module
 
 public import TMO.Model.Risk
-public import ELU.Probability.TwoPriorRisk
+public import ELU.Statistics.Decision.TwoPriorRisk
 
 /-!
 # The minimax problem in Section 4

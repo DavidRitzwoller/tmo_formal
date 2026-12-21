@@ -7,8 +7,8 @@ module
 
 public import TMO.Shared.GaussianRepresentation.PopulationOracle
 public import TMO.Shared.Covariance.BlockScale
-public import ELU.Probability.GaussianIQR
-public import ELU.Probability.NullGramCDF
+public import ELU.Statistics.EmpiricalDistributions.GaussianIQR
+public import ELU.Asymptotics.NormalApproximation.NullGramCDF
 import Mathlib.Tactic.Ring
 
 /-!

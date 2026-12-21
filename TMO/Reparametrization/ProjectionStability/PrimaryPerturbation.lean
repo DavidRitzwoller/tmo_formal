@@ -6,7 +6,7 @@ Authors: David Ritzwoller
 module
 
 public import TMO.Reparametrization.ProjectionStability.PrimaryEvent
-public import ELU.Probability.ProjectionBounds
+public import ELU.Algebra.Projections.ProjectionBounds
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring

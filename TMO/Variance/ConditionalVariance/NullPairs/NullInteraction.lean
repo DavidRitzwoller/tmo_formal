@@ -7,7 +7,7 @@ module
 
 public import TMO.Variance.ConditionalVariance.NullPairs.NullFourBlock
 public import TMO.Variance.ConditionalVariance.NullPairs.FourLinear
-public import ELU.Algebra.InteractionAverage
+public import TMO.Shared.PairSums.InteractionAverage
 import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring

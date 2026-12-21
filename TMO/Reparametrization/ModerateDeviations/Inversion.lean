@@ -7,7 +7,7 @@ module
 
 public import TMO.Model.Asymptotics
 public import TMO.Reparametrization.ScreeningContinuity
-public import ELU.Probability.LogTailInversion
+public import ELU.Asymptotics.ModerateDeviations.LogTailInversion
 
 /-!
 # From a uniform null tail estimate to the left endpoint

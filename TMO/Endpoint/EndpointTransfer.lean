@@ -7,7 +7,7 @@ module
 
 public import TMO.Endpoint.EndpointDistribution
 public import TMO.Endpoint.EndpointProjection
-public import ELU.Probability.EmpiricalMoments
+public import ELU.Statistics.EmpiricalDistributions.EmpiricalMoments
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 

@@ -7,7 +7,7 @@ module
 
 public import TMO.Variance.ConditionalMean.MeanScaleExpansion
 public import TMO.Bias.Residualization.StrongSelection
-public import ELU.Probability.CovarianceEntries
+public import ELU.Algebra.Matrices.CovarianceEntries
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring

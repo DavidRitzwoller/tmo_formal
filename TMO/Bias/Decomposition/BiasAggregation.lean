@@ -7,7 +7,7 @@ module
 
 public import TMO.Bias.Decomposition.ExactBias
 public import TMO.Shared.Covariance.CenteredBounds
-public import ELU.Algebra.RowAggregation
+public import ELU.Algebra.FiniteSums.RowAggregation
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring

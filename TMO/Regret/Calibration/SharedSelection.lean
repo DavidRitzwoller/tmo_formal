@@ -7,8 +7,8 @@ module
 
 public import TMO.Regret.Calibration.BankLevels
 public import TMO.Regret.SelectionComparison.AnchorCounts
-public import ELU.Probability.GaussianGramRate
-public import ELU.Probability.SharedGram
+public import ELU.Probability.Gaussian.GramMatrices.Tails.GaussianGramRate
+public import ELU.Probability.Gaussian.GramMatrices.Tails.SharedGram
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 

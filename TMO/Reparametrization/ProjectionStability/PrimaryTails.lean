@@ -6,8 +6,8 @@ Authors: David Ritzwoller
 module
 
 public import TMO.Shared.Covariance.CenteredBounds
-public import ELU.Probability.GaussianNormTail
-public import ELU.Probability.GaussianLogThreshold
+public import ELU.Probability.Gaussian.Concentration.GaussianNormTail
+public import ELU.Asymptotics.Rates.GaussianLogThreshold
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring

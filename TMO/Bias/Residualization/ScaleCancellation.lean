@@ -6,7 +6,7 @@ Authors: David Ritzwoller
 module
 
 public import TMO.Bias.Residualization.ScaleRemainder
-public import ELU.Algebra.ComplementCancellation
+public import ELU.Algebra.FiniteSums.ComplementCancellation
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring

@@ -7,7 +7,7 @@ module
 
 public import TMO.Regret.Selector.Selector
 public import TMO.Variance.PopulationOracle.PopulationSupport
-public import ELU.Probability.IndependentQuadratic
+public import ELU.Probability.Gaussian.QuadraticForms.IndependentQuadratic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 

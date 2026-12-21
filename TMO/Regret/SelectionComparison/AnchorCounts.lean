@@ -7,8 +7,8 @@ module
 
 public import TMO.Regret.SelectionComparison.AnchorCrossing
 public import TMO.Regret.OracleBank.BankBlocks
-public import ELU.Algebra.SparseExceptions
-public import ELU.Probability.SelectionCost
+public import ELU.Statistics.Selection.SparseExceptions
+public import ELU.Statistics.Selection.SelectionMatrix
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring

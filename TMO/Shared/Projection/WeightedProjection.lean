@@ -6,7 +6,7 @@ Authors: David Ritzwoller
 module
 
 public import TMO.Shared.Projection.ProjectionMoments
-public import ELU.Probability.MaximumMoment
+public import ELU.Probability.Moments.MaximumMoment
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 

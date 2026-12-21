@@ -6,8 +6,7 @@ Authors: David Ritzwoller
 module
 
 public import TMO.Variance.ConditionalVariance.CovarianceClasses
-public import ELU.Probability.GramBlockMarginals
-public import ELU.Algebra.EqualPairBound
+public import ELU.Probability.Gaussian.GramMatrices.GramBlockMarginals
 
 /-!
 # Permutations of the two ordered pairs

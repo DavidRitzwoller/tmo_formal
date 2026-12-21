@@ -8,6 +8,7 @@ module
 public import TMO.Regret.SelectionComparison.AnchorSelection
 public import TMO.Shared.Covariance.OracleParameters
 public import TMO.Regret.SelectionComparison.CrossingWidth
+public import TMO.Regret.SelectionComparison.ResidualSelection
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
@@ -44,7 +45,8 @@ theorem BankRegime.anchor_crossing (h : BankRegime M) (hδ : δ ∈ Set.Icc (0 :
     linarith [(Nat.cast_nonneg (α := ℝ) m)]
   obtain ⟨hW,hW1,hW2⟩ := b.bankWindow_bounds m
   obtain ⟨hw,hsq⟩ := h.cross_width m
-  have he := M.population_array.residual_selection_comparison e (singletonBlock 0) i k
+  have he := TMO.GaussianArray.residual_selection_comparison M.population_array
+    e (singletonBlock 0) i k
     (M.units.diagonal i) (M.units.diagonal k) (M.units.psd.1.apply i k)
     M.outcomes.posDef M.outcomes.diagonal b.lower b.upper hr M.outcomes.lower M.outcomes.upper
     (fun j ↦ (le_abs_self _).trans (M.outcomes.spectral j))

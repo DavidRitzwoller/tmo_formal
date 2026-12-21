@@ -6,7 +6,7 @@ Authors: David Ritzwoller
 module
 
 public import TMO.Variance.ConditionalMean.ConditionalProducts
-public import ELU.Probability.PairAverageSupport
+public import ELU.Probability.Conditional.PairAverageSupport
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Tactic.Ring
 

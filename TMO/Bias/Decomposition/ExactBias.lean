@@ -6,7 +6,7 @@ Authors: David Ritzwoller
 module
 
 public import TMO.Shared.GaussianRepresentation.OracleScreen
-public import ELU.Probability.ArrayProducts
+public import ELU.Probability.Conditional.ArrayProducts
 import Mathlib.Tactic.Ring
 
 /-!

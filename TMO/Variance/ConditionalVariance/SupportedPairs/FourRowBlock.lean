@@ -6,9 +6,9 @@ Authors: David Ritzwoller
 module
 
 public import TMO.Variance.ConditionalVariance.RepeatedIndices.ThreeRows.ThreeRowBlock
-public import ELU.Probability.PairedEvents
-public import ELU.Probability.GramCovarianceContraction
-public import ELU.Algebra.SpectralLower
+public import ELU.Probability.Gaussian.Perturbation.PairedArrays.PairedEvents
+public import ELU.Probability.Gaussian.Comparison.GramCovarianceContraction
+public import ELU.Probability.Gaussian.Perturbation.PairedArrays.SpectralLower
 import Mathlib.Tactic.FinCases
 
 /-!

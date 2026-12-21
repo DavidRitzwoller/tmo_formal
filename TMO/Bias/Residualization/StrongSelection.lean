@@ -7,8 +7,8 @@ module
 
 public import TMO.Bias.Residualization.CorrectionRegime
 public import TMO.Bias.Residualization.WeakSelection
-public import ELU.Probability.GramNormalChange
-public import ELU.Probability.WeightedAffineBound
+public import ELU.Probability.Gaussian.GramMatrices.Comparison.GramNormalChange
+public import ELU.Algebra.FiniteSums.WeightedAffineBound
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 

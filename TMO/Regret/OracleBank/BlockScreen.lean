@@ -6,8 +6,8 @@ Authors: David Ritzwoller
 module
 
 public import TMO.Regret.OracleBank.BankOracle
-public import ELU.Probability.IndicatorMatrix
-public import ELU.Probability.GaussianBlockRegression
+public import ELU.Statistics.Selection.IndicatorMatrix
+public import ELU.Statistics.Regression.GaussianBlockRegression
 import Mathlib.Tactic.Ring
 
 /-!

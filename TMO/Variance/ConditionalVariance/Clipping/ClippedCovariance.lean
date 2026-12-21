@@ -6,9 +6,9 @@ Authors: David Ritzwoller
 module
 
 public import TMO.Variance.ConditionalVariance.CenteredContribution
-public import ELU.Probability.GaussianArrayParameter
-public import ELU.Probability.EventCovarianceRange
-public import ELU.Probability.BlockMoments
+public import ELU.Probability.Gaussian.Arrays.GaussianArrayParameter
+public import ELU.Probability.Distributions.EventCovarianceRange
+public import ELU.Probability.Moments.BlockMoments
 import Mathlib.Tactic.Linarith
 
 /-!

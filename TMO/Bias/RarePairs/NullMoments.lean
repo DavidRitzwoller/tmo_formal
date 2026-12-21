@@ -6,7 +6,7 @@ Authors: David Ritzwoller
 module
 
 public import TMO.Bias.RarePairs.RareReference
-public import ELU.Probability.WeightedLocalBound
+public import ELU.Analysis.Series.WeightedLocalBound
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 

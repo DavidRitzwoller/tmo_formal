@@ -6,7 +6,7 @@ Authors: David Ritzwoller
 module
 
 public import TMO.Regret.OracleBank.BlockScreen
-public import ELU.Probability.GaussianPrincipalLaw
+public import ELU.Probability.Gaussian.Arrays.GaussianPrincipalLaw
 
 /-!
 # Independence of common screens and held-out centered outcomes

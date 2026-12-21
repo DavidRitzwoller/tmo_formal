@@ -6,7 +6,8 @@ Authors: David Ritzwoller
 module
 
 public import TMO.Minimax.LowerBound.MatchingModel
-public import ELU.Probability.MatchingConvergence
+public import TMO.Minimax.LowerBound.MatchingMinimax
+public import TMO.Minimax.LowerBound.MatchingAmplitude
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.FieldSimp
 

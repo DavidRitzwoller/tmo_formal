@@ -12,7 +12,7 @@ import tomllib
 
 ROOT = Path(__file__).resolve().parents[1]
 PINS = {
-    "ELU": "3d342745eedb8f8aed4e935bce3465399180b7b5",
+    "ELU": "19a9cc00b4c0f54e81512b29c71518b7bb3d3930",
     "mathlib": "b19a33db3379b26e9dd8e640ee93c4f0548fca0a",
 }
 
@@ -62,16 +62,32 @@ def check_modules(root):
                          (root / "TMO.lean").read_text(), re.M)
     if not modules or len(imports) != len(modules) or set(imports) != modules:
         raise ValueError("Root imports must cover each library module exactly once")
+    graph = {}
     # A stale build cache can otherwise hide a reference to a pre-move module.
     for path in [*files, *(root / "examples").rglob("*.lean")]:
         area = path.relative_to(root).parts[:2]
-        for name in re.findall(r"^(?:(?:public|meta|private)\s+)*import\s+(?:all\s+)?"
-                               r"(TMO(?:\.[\w.]+)?)\b", path.read_text(), re.M):
+        dependencies = re.findall(r"^(?:(?:public|meta|private)\s+)*import\s+(?:all\s+)?"
+                               r"(TMO(?:\.[\w.]+)?)\b", path.read_text(), re.M)
+        if area[0] == "TMO":
+            graph[".".join(path.relative_to(root).with_suffix("").parts)] = set(dependencies)
+        for name in dependencies:
             if name != "TMO" and name not in modules:
                 raise ValueError(f"Missing paper import {name} in {path}")
             if area in {("TMO", "Model"), ("TMO", "Shared")} and not name.startswith(
                     ("TMO.Model.", "TMO.Shared.")):
                 raise ValueError(f"Common module imports a proof component {name} in {path}")
+            if area == ("TMO", "Model") and not name.startswith("TMO.Model."):
+                raise ValueError(f"Model depends on a derived result {name} in {path}")
+    # The root imports every file. Check reachability from the results alone.
+    pending = [m for m in modules if m.count(".") == 1]
+    visited = set()
+    while pending:
+        name = pending.pop()
+        if name not in visited:
+            visited.add(name)
+            pending.extend(graph.get(name, set()))
+    if modules - visited:
+        raise ValueError(f"Outside the seven proof dependency trees: {sorted(modules - visited)}")
     return len(files)
 
 
@@ -85,6 +101,7 @@ def check_results(root):
     if len(set(names)) != len(names):
         raise ValueError("Duplicate theorem")
     readme = (root / "README.md").read_text()
+    documented = set()
     for item in results:
         path = item["file"]
         name = item["theorem"]
@@ -107,17 +124,54 @@ def check_results(root):
         text = (root / guide).read_text()
         if f"](../../{path}#L{matches[0]})" not in text or item["source"] not in text:
             raise ValueError(f"Stale proof guide for {number}")
+        for link in re.findall(r"\]\(https://github\.com/DavidRitzwoller/"
+                               r"EconometricsLeanUtilities/blob/([^/)]+)/", text):
+            if link != PINS["ELU"]:
+                raise ValueError(f"Unpinned ELU reference for {number}")
         for example in item["examples"]:
             if not (root / example).is_file():
                 raise ValueError(f"Missing example for {number}")
+            if f"](../../{example})" not in text:
+                raise ValueError(f"Missing guide example for {number}: {example}")
+            documented.add(example)
+    available = {str(p.relative_to(root)) for p in (root / "examples").rglob("*.lean")}
+    if documented != available:
+        raise ValueError(f"Unindexed examples: {sorted(available - documented)}")
     public = {str(p.relative_to(root)) for p in (root / "TMO").glob("*.lean")}
     if public != {item["file"] for item in results if item["status"] == "closed"}:
         raise ValueError("Keep only the registered results at the top of TMO")
-    for doc in [root / "README.md", *root.glob("docs/**/*.md")]:
+    for doc in [root / "README.md", *root.glob("docs/**/*.md"), *root.glob("TMO/**/*.md")]:
         for target in re.findall(r"\]\((?!https?://)([^)#]+)", doc.read_text()):
             resolved = (doc.parent / target).resolve()
             if not resolved.is_relative_to(root.resolve()) or not resolved.exists():
                 raise ValueError(f"Broken local link in {doc.name} to {target}")
+
+
+def check_library_references(root, elu):
+    """Check the installed dependency, including links that refer to a retired result."""
+    registry = json.loads((elu / "registry/results.json").read_text())
+    modules = {item["lean_file"][:-5].replace("/", ".") for item in registry["modules"]}
+    cards = {item["result_card"] for item in registry["results"]}
+    for area in ["TMO", "examples"]:
+        for path in (root / area).rglob("*.lean"):
+            for name in re.findall(r"^(?:(?:public|meta|private)\s+)*import\s+(?:all\s+)?"
+                                   r"(ELU\.[\w.]+)\b", path.read_text(), re.M):
+                if name not in modules:
+                    raise ValueError(f"Missing ELU import {name} in {path}")
+    for path in (root / "docs/proofs").glob("*.md"):
+        for card in re.findall(r"/(docs/results/[^)#\s]+)", path.read_text()):
+            if card not in cards:
+                raise ValueError(f"Inactive ELU result in {path.name}: {card}")
+
+
+def check_replay_modules(root):
+    """LeanChecker enumerates every compiled module with the specified prefix."""
+    expected = {p.relative_to(root).with_suffix(".olean") for p in (root / "TMO").rglob("*.lean")}
+    cache = root / ".lake/build/lib/lean"
+    actual = {p.relative_to(cache) for p in (cache / "TMO").rglob("*.olean")}
+    if expected != actual or not (cache / "TMO.olean").is_file():
+        raise ValueError("TMO build products differ from source modules. "
+                         "Use `lake clean TMO` and rebuild before replay.")
 
 
 def inventory():
@@ -138,6 +192,8 @@ def acceptance(*, integration: bool) -> None:
         raise RuntimeError("Unexpected ELU checkout")
     if subprocess.check_output(["git", "status", "--porcelain"], cwd=elu):
         raise RuntimeError("ELU has local edits")
+    check_replay_modules(ROOT)
+    check_library_references(ROOT, elu)
     if not integration:
         # Run the standalone ELU suite against the shared dependency cache.
         packages = elu / ".lake/packages"

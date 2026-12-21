@@ -6,7 +6,7 @@ Authors: David Ritzwoller
 module
 
 public import TMO.Variance.ConditionalVariance.RepeatedIndices.Diagonal.DiagonalMass
-public import ELU.Probability.GramCovarianceTaylor
+public import ELU.Probability.Gaussian.GramMatrices.Comparison.GramCovarianceTaylor
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
 

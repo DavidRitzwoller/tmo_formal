@@ -6,7 +6,7 @@ Authors: David Ritzwoller
 module
 
 public import TMO.Variance.ConditionalVariance.Clipping.BlockPerturbationMoments
-public import ELU.Algebra.SharedPairSum
+public import ELU.Algebra.FiniteSums.SharedPairSum
 import Mathlib.Tactic.Ring
 
 /-!

@@ -6,7 +6,7 @@ Authors: David Ritzwoller
 module
 
 public import TMO.Model.Moments
-public import ELU.Probability.RootMeanSquare
+public import ELU.Statistics.Decision.RootMeanSquare
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity

@@ -6,7 +6,7 @@ Authors: David Ritzwoller
 module
 
 public import TMO.Model.Risk
-import ELU.Probability.TailThreshold
+import ELU.Probability.Distributions.TailThreshold
 
 /-!
 # Finite threshold constraints in Lemma 4.1

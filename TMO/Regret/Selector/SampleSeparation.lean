@@ -9,7 +9,7 @@ public import TMO.Regret.Selector.ResidualNonzero
 public import TMO.Regret.Selector.Selector
 public import TMO.Regret.Grid.RegretRates
 public import TMO.Variance.ConditionalVariance.NullPairs.FourLinearRate
-public import ELU.Probability.EventBound
+public import ELU.Asymptotics.StochasticOrder.EventBound
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring

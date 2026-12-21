@@ -6,6 +6,7 @@ Authors: David Ritzwoller
 module
 
 public import TMO.Regret.SelectionComparison.BankTrace
+public import TMO.Regret.SelectionComparison.SelectionCost
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 
@@ -63,7 +64,7 @@ theorem BankRegime.anchor_cost_bound (h : BankRegime M)
   have hn := M.n_pos
   have hq := mul_nonneg (add_nonneg (b.crossFirst_nonneg m) (b.crossFirst_nonneg l))
     h.rate_nonneg
-  have he := (M.anchor_selection δ e).expected_cost (M.anchor_selection δ f)
+  have he := TMO.SelectionMatrix.expected_cost (M.anchor_selection δ e) (M.anchor_selection δ f)
     M.centered_operator M.centered_psd.1 M.centered_row_abs hq
     (h.anchor_pair_uniform hδ e f) (h.anchor_changed hδ e f ha ha')
     (h.anchor_trace_variance δ e) (h.anchor_trace_variance δ f)

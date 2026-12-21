@@ -7,8 +7,8 @@ module
 
 public import TMO.Minimax.UpperBound.MinimaxScale
 public import TMO.Shared.Covariance.CenteredBounds
-public import ELU.Algebra.EqualPairBound
-public import ELU.Algebra.RowAggregation
+public import ELU.Algebra.FiniteSums.SparseWeights
+public import ELU.Algebra.FiniteSums.RowAggregation
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring

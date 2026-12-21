@@ -7,8 +7,8 @@ module
 
 public import TMO.Variance.ConditionalVariance.SelectionCovariance
 public import TMO.Variance.VarianceReduction
-public import ELU.Probability.ConditionalPairVariance
-public import ELU.Probability.ConditionalEventCovariance
+public import ELU.Probability.Conditional.ConditionalPairVariance
+public import ELU.Probability.Conditional.ConditionalEventCovariance
 
 /-!
 # Conditional products of two selection events

@@ -7,7 +7,7 @@ module
 
 public import TMO.Variance.ConditionalMean.ConditionalMeanMoments
 public import TMO.Variance.ConditionalMean.ConditionalMeanTerms
-public import ELU.Analysis.GeometricMeanExpansion
+public import ELU.Analysis.Inequalities.GeometricMeanExpansion
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
 

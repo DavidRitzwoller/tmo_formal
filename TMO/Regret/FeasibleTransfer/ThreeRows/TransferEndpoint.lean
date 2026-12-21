@@ -6,7 +6,7 @@ Authors: David Ritzwoller
 module
 
 public import TMO.Regret.FeasibleTransfer.RepeatedIndices.TransferRepeated
-public import ELU.Probability.SharedTriple
+public import TMO.Regret.FeasibleTransfer.ThreeRows.SharedTriple
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
@@ -28,7 +28,7 @@ variable {b : Bounds} {n d s : ℕ} (M : Model b n d s)
 theorem Model.changeCov_endpoint (δ : ℝ) (i j k l : Fin n) (x : Fin n → ℝ) :
     M.changeCov δ i j k l x =
       gramDifference M.θ δ M.units.mat (projection x) ![i,j,k,l] :=
-  M.population_regression.1.gramEndpoint_difference M.units.psd M.aux_posDef
+  TMO.GaussianArray.gramEndpoint_difference M.population_regression.1 M.units.psd M.aux_posDef
     (projection x) ![i,j,k,l] δ
 
 theorem Model.loadMax_gramRemoval (i j k l : Fin n) (Y : Data n d) :

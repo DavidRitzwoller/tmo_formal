@@ -7,7 +7,7 @@ module
 
 public import TMO.Regret.FeasibleTransfer.TransferExpansion
 public import TMO.Regret.Calibration.BankBounds
-public import ELU.Algebra.QuadPartition
+public import ELU.Algebra.FiniteSums.QuadPartition
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 

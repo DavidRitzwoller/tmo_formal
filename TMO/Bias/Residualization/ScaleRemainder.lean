@@ -6,7 +6,7 @@ Authors: David Ritzwoller
 module
 
 public import TMO.Bias.Residualization.FeasibleDecomposition
-public import ELU.Analysis.GeometricMeanExpansion
+public import ELU.Analysis.Inequalities.GeometricMeanExpansion
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 

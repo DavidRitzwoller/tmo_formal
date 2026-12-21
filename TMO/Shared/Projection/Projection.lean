@@ -6,9 +6,9 @@ Authors: David Ritzwoller
 module
 
 public import TMO.Shared.GaussianRepresentation.Oracle
-public import ELU.Probability.GaussianRotation
-import ELU.Probability.GaussianContrasts
-import ELU.Probability.ResidualCovariance
+public import ELU.Probability.Gaussian.Arrays.GaussianRotation
+import ELU.Probability.Gaussian.Arrays.GaussianContrasts
+import ELU.Algebra.Projections.ResidualCovariance
 
 /-!
 # Positivity and the exact projected screening representation

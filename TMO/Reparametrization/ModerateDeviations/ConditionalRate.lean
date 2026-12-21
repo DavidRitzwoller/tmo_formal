@@ -6,8 +6,8 @@ Authors: David Ritzwoller
 module
 
 public import TMO.Reparametrization.ProjectionStability.ProjectionStability
-public import ELU.Probability.ModerateAbsolute
-import ELU.Probability.GramCenterBound
+public import ELU.Asymptotics.ModerateDeviations.ModerateAbsolute
+import ELU.Probability.Gaussian.GramMatrices.GramCenterBound
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 

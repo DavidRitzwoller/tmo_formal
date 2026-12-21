@@ -24,7 +24,7 @@ The proof follows the finite reduction directly. The pointwise bound also establ
 
 ## Reusable ELU inputs
 
-[Root mean squared error and bias](https://github.com/DavidRitzwoller/EconometricsLeanUtilities/blob/3d342745eedb8f8aed4e935bce3465399180b7b5/docs/results/P15-root-mean-square.md)
+[P15 · Root mean squared error and bias](https://github.com/DavidRitzwoller/EconometricsLeanUtilities/blob/19a9cc00b4c0f54e81512b29c71518b7bb3d3930/docs/results/P15-root-mean-square.md)
 
 ## Checked examples
 

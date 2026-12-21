@@ -6,8 +6,8 @@ Authors: David Ritzwoller
 module
 
 public import TMO.Model.Moments
-public import ELU.Probability.GaussianRegression
-public import ELU.Probability.GaussianCentering
+public import ELU.Statistics.Regression.GaussianRegression
+public import ELU.Probability.Gaussian.Arrays.GaussianCentering
 
 /-!
 # Oracle and feasible projection

@@ -6,7 +6,7 @@ Authors: David Ritzwoller
 module
 
 public import TMO.Regret.FeasibleTransfer.ThreeRows.TransferTriple
-public import ELU.Probability.GramFourRate
+public import TMO.Regret.FeasibleTransfer.FourRows.Clipping.GramFourRate
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
@@ -14,8 +14,8 @@ import Mathlib.Tactic.Ring
 # The four distinct rows in the fixed-bank comparison
 
 The single-entry rectangles in `eq: fixed bank four index single entry rectangle`
-are ELU's clipped Gram entries. Their unrestricted sum vanishes before integration
-by `eq: fixed bank four index positional cancellation`. The row sums below give
+are the clipped Gram entries in `ClippedGramEntry`. Their unrestricted sum vanishes
+before integration by `eq: fixed bank four index positional cancellation`. The row sums below give
 both product bounds following `eq: fixed bank four index general pointwise bound`.
 -/
 

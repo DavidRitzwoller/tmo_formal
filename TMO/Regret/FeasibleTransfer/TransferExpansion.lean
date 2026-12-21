@@ -6,7 +6,7 @@ Authors: David Ritzwoller
 module
 
 public import TMO.Regret.FeasibleTransfer.CoupledScreen
-public import ELU.Probability.ConditionalCrossing
+public import ELU.Probability.Conditional.ConditionalCrossing
 import Mathlib.Tactic.Ring
 
 /-!

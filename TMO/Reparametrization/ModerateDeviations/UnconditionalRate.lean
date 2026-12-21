@@ -7,7 +7,7 @@ module
 
 public import TMO.Reparametrization.ModerateDeviations.ConditionalRate
 public import TMO.Reparametrization.ModerateDeviations.Inversion
-public import ELU.Probability.ConditionalLogRate
+public import ELU.Asymptotics.ModerateDeviations.ConditionalLogRate
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 

@@ -6,7 +6,7 @@ Authors: David Ritzwoller
 module
 
 public import TMO.Regret.OracleBank.BankRateBounds
-public import ELU.Probability.ResidualGramTail
+public import ELU.Statistics.Covariance.ResidualGramTail
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring

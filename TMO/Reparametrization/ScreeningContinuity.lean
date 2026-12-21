@@ -7,8 +7,8 @@ module
 
 public import TMO.Shared.Projection.Projection
 public import TMO.Model.Thresholds
-import ELU.Probability.GaussianGram
-import ELU.Probability.Atomless
+import ELU.Probability.Gaussian.Arrays.GaussianGram
+import ELU.Probability.Distributions.Atomless
 
 /-!
 # Feasible screening continuity and Lemma 4.1(i)

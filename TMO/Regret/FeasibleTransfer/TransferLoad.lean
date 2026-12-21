@@ -7,8 +7,8 @@ module
 
 public import TMO.Regret.FeasibleTransfer.TransferClasses
 public import TMO.Variance.ConditionalVariance.Clipping.BlockPerturbationMoments
-public import ELU.Probability.RemovedCovariance
-public import ELU.Probability.ResidualLoadMoment
+public import ELU.Statistics.Regression.RemovedCovariance
+public import ELU.Statistics.Regression.ResidualLoadMoment
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring

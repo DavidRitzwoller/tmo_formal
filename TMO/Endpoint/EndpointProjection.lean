@@ -6,9 +6,9 @@ Authors: David Ritzwoller
 module
 
 public import TMO.Endpoint.EndpointScores
-public import ELU.Probability.GramProjectionRate
-public import ELU.Algebra.ResidualComplement
-public import ELU.Algebra.AbsoluteRowBound
+public import ELU.Statistics.Covariance.GramProjectionRate
+public import ELU.Algebra.Projections.ResidualComplement
+public import ELU.Algebra.Projections.AbsoluteRowBound
 import Mathlib.Tactic.Ring
 
 /-!

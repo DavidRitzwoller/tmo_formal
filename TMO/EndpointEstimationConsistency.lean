@@ -8,7 +8,7 @@ module
 
 public import TMO.Endpoint.EndpointQuartiles
 public import TMO.Reparametrization
-public import ELU.Probability.LogProductScale
+public import TMO.Endpoint.LogProductScale
 
 /-!
 # Theorem 5.2. Endpoint estimation consistency

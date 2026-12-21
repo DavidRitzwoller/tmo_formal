@@ -6,7 +6,7 @@ Authors: David Ritzwoller
 module
 
 public import TMO.Regret.OracleBank.BlockScreen
-public import ELU.Probability.ResidualSelection
+public import TMO.Regret.SelectionComparison.ScreenPerturbation
 
 /-!
 # Selection events in the fixed population bank

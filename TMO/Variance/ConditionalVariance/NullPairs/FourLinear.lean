@@ -8,8 +8,8 @@ module
 public import TMO.Variance.ConditionalVariance.NullPairs.NullPairGeometry
 public import TMO.Variance.ConditionalVariance.RepeatedIndices.ThreeRows.TripleLinear
 public import TMO.Variance.ConditionalVariance.SupportedPairs.SupportedCrossRate
-public import ELU.Probability.QuadIntegral
-public import ELU.Probability.DiagonalScore
+public import ELU.Algebra.FiniteSums.QuadIntegral
+public import ELU.Probability.Gaussian.Perturbation.Derivatives.DiagonalScore
 import Mathlib.Tactic.Ring
 
 /-!

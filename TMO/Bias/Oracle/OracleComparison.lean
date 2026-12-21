@@ -6,7 +6,7 @@ Authors: David Ritzwoller
 module
 
 public import TMO.Shared.Covariance.OracleParameters
-public import ELU.Probability.GaussianLocationScale
+public import ELU.Probability.Gaussian.Arrays.GaussianLocationScale
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring

@@ -7,8 +7,8 @@ module
 
 public import TMO.Minimax.MinimaxRates
 public import TMO.Reparametrization
-public import ELU.Analysis.LogInverseComparison
-public import ELU.Probability.ConditionalLogRate
+public import ELU.Asymptotics.Rates.LogInverseComparison
+public import ELU.Asymptotics.ModerateDeviations.ConditionalLogRate
 import Mathlib.Tactic.Linarith
 
 /-!

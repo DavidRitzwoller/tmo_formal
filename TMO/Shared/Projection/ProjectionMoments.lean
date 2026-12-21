@@ -6,9 +6,9 @@ Authors: David Ritzwoller
 module
 
 public import TMO.Shared.Covariance.CenteredBounds
-public import ELU.Probability.ResidualMoment
-public import ELU.Probability.CenteringSupport
-public import ELU.Probability.GaussianProductNorm
+public import ELU.Probability.Gaussian.Moments.ResidualMoment
+public import ELU.Algebra.Projections.CenteringSupport
+public import ELU.Probability.Gaussian.Moments.GaussianProductNorm
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring

@@ -32,6 +32,11 @@ class ProofIndexTests(unittest.TestCase):
         check.check_pins(self.root)
         check.check_modules(self.root)
 
+    def test_source_guide_link(self):
+        path = self.root / "TMO/README.md"
+        path.write_text(path.read_text() + "\n[Missing component](Shared/Absent)\n")
+        self.reject("Broken local link")
+
     def test_result_number(self):
         self.results[2]["number"] = "Theorem 5.1"
         self.reject("misnumbered")
@@ -75,6 +80,36 @@ class ProofIndexTests(unittest.TestCase):
     def test_supporting_files_live_in_subdirectories(self):
         (self.root / "TMO/Extra.lean").write_text("import TMO.Model.Model\n")
         self.reject("top of TMO")
+
+    def test_example_must_be_attached_to_a_result(self):
+        (self.root / "examples/New.lean").write_text("import TMO.Model.Model\n")
+        self.reject("Unindexed examples")
+
+    def test_proof_input_links_match_pin(self):
+        path = self.root / "docs/proofs/Reparametrization.md"
+        path.write_text(path.read_text().replace(check.PINS["ELU"], "bad-revision"))
+        self.reject("Unpinned ELU")
+
+    def test_reject_orphan_even_if_root_imports_it(self):
+        path = self.root / "TMO/Shared/Unused.lean"
+        path.write_text("import TMO.Model.Model\n")
+        index = self.root / "TMO.lean"
+        index.write_text(index.read_text() + "public import TMO.Shared.Unused\n")
+        with self.assertRaisesRegex(ValueError, "Outside the seven"):
+            check.check_modules(self.root)
+
+    def test_cached_old_path_cannot_enter_replay(self):
+        cache = self.root / ".lake/build/lib/lean"
+        cache.mkdir(parents=True)
+        (cache / "TMO.olean").touch()
+        for source in (self.root / "TMO").rglob("*.lean"):
+            compiled = cache / source.relative_to(self.root).with_suffix(".olean")
+            compiled.parent.mkdir(exist_ok=True, parents=True)
+            compiled.touch()
+        check.check_replay_modules(self.root)
+        (cache / "TMO/Estimator.olean").touch()
+        with self.assertRaisesRegex(ValueError, "lake clean TMO"):
+            check.check_replay_modules(self.root)
 
     def test_changed_dependency(self):
         path = self.root / "lake-manifest.json"

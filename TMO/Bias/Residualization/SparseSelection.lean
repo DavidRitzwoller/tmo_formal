@@ -6,7 +6,7 @@ Authors: David Ritzwoller
 module
 
 public import TMO.Bias.Residualization.StrongSelection
-public import ELU.Algebra.SparseLargeEntries
+public import ELU.Algebra.FiniteSums.SparseLargeEntries
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring

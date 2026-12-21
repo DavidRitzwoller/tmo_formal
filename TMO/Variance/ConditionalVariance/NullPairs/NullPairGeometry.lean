@@ -6,7 +6,7 @@ Authors: David Ritzwoller
 module
 
 public import TMO.Variance.ConditionalVariance.SupportedPairs.FourRowBounds
-public import ELU.Probability.SingleMarginChange
+public import ELU.Probability.Gaussian.Perturbation.PairedArrays.SingleMarginChange
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
 

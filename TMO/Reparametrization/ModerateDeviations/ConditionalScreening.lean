@@ -6,7 +6,7 @@ Authors: David Ritzwoller
 module
 
 public import TMO.Shared.Covariance.AuxiliaryScales
-public import ELU.Probability.WeightedGramModerate
+public import ELU.Asymptotics.ModerateDeviations.WeightedGramModerate
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 

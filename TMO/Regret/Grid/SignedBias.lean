@@ -6,8 +6,8 @@ Authors: David Ritzwoller
 module
 
 public import TMO.Regret.Grid.RegretGrid
-import ELU.Algebra.SignedTails
-import ELU.Probability.GaussianPower
+import ELU.Statistics.Selection.SignedTails
+import ELU.Statistics.Selection.GaussianPower
 import Mathlib.Tactic.Ring
 
 /-!

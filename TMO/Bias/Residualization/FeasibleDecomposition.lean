@@ -7,7 +7,7 @@ module
 
 public import TMO.Shared.Screening.ScreeningLaw
 public import TMO.Bias.Decomposition.ExactBias
-public import ELU.Probability.WeightedRemainder
+public import ELU.Analysis.Inequalities.WeightedRemainder
 
 /-!
 # Three terms of the signed feasible residualization correction

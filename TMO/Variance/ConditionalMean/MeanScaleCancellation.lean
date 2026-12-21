@@ -6,7 +6,7 @@ Authors: David Ritzwoller
 module
 
 public import TMO.Variance.ConditionalMean.MeanScaleExpansion
-public import ELU.Algebra.ComplementCancellation
+public import ELU.Algebra.FiniteSums.ComplementCancellation
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 

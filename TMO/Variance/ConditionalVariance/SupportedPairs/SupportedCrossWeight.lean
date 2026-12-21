@@ -8,8 +8,8 @@ module
 public import TMO.Variance.ConditionalVariance.SupportedPairs.FourRowMoments
 public import TMO.Variance.ConditionalVariance.RepeatedIndices.Diagonal.DiagonalAggregate
 public import TMO.Bias.Decomposition.BiasAggregation
-public import ELU.Algebra.SparseCrossRate
-public import ELU.Algebra.QuadInteraction
+public import TMO.Shared.PairSums.SparseCrossRate
+public import TMO.Shared.PairSums.QuadInteraction
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 

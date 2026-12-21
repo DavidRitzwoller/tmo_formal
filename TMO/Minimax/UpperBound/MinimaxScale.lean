@@ -7,7 +7,7 @@ module
 
 public import TMO.Minimax.UpperBound.MinimaxEndpoint
 public import TMO.Shared.Covariance.AuxiliaryScales
-public import ELU.Probability.GaussianMiss
+public import ELU.Asymptotics.Rates.GaussianMiss
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring

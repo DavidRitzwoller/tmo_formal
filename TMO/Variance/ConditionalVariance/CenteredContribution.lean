@@ -9,7 +9,7 @@ public import TMO.Variance.ConditionalVariance.ConditionalVarianceExpansion
 public import TMO.Variance.ConditionalVariance.CenteredSelectionComparison
 public import TMO.Variance.PopulationOracle.PopulationSupport
 public import TMO.Bias.Decomposition.BiasComponents
-public import ELU.Probability.GaussianFourthSum
+public import ELU.Probability.Gaussian.Moments.GaussianFourthSum
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring

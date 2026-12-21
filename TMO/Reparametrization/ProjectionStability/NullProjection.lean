@@ -7,7 +7,7 @@ module
 
 public import TMO.Reparametrization.ProjectionStability.PrimaryPerturbation
 public import TMO.Reparametrization.ProjectionStability.ProjectionStability
-public import ELU.Probability.GaussianLogThreshold
+public import ELU.Asymptotics.Rates.GaussianLogThreshold
 
 /-!
 # Projection stability for every null pair

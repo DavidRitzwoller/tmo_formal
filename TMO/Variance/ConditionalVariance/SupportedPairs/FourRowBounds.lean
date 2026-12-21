@@ -7,7 +7,7 @@ module
 
 public import TMO.Variance.ConditionalVariance.SupportedPairs.FourRowBlock
 public import TMO.Shared.Covariance.OracleParameters
-public import ELU.Probability.CrossEstimates
+public import ELU.Probability.Gaussian.Perturbation.PairedArrays.CrossEstimates
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 

@@ -7,7 +7,7 @@ module
 
 public import TMO.Variance.ConditionalMean.ConditionalProducts
 public import TMO.Bias.Residualization.ScaleRemainder
-public import ELU.Probability.GaussianBlockComparison
+public import ELU.Probability.Gaussian.Comparison.GaussianBlockComparison
 
 /-!
 # Selection covariance on the distinct rows of two pairs

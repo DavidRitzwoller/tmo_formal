@@ -6,8 +6,8 @@ Authors: David Ritzwoller
 module
 
 public import TMO.Regret.OracleBank.BankMoments
-public import ELU.Probability.ContrastLoss
-public import ELU.Probability.GridMoment
+public import TMO.Regret.Calibration.ContrastLoss
+public import ELU.Probability.Conditional.GridMoment
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 

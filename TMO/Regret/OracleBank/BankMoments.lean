@@ -6,7 +6,7 @@ Authors: David Ritzwoller
 module
 
 public import TMO.Regret.SelectionComparison.AnchorCost
-public import ELU.Probability.QuadraticMixture
+public import ELU.Statistics.Selection.QuadraticMixture
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring

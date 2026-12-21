@@ -6,9 +6,8 @@ Authors: David Ritzwoller
 module
 
 public import TMO.Regret.OracleBank.AnchorIndependence
-public import ELU.Probability.BlockReplacement
-public import ELU.Probability.BlockAveraging
-public import ELU.Algebra.RegressionBound
+public import ELU.Statistics.Selection.BlockAveraging
+public import ELU.Statistics.Covariance.RegressionBound
 import Mathlib.Tactic.Ring
 
 /-!

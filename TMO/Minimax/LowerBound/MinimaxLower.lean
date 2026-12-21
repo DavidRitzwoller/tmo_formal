@@ -7,6 +7,7 @@ module
 
 public import TMO.Minimax.MinimaxRates
 public import TMO.Minimax.LowerBound.MatchingLower
+public import TMO.Minimax.LowerBound.MatchingConvergence
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring

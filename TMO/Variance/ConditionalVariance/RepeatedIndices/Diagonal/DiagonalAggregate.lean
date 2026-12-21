@@ -7,7 +7,8 @@ module
 
 public import TMO.Variance.ConditionalVariance.RepeatedIndices.Diagonal.DiagonalTerm
 public import TMO.Variance.ConditionalVariance.Clipping.ClippedComparison
-public import ELU.Probability.SpectralBounds
+public import ELU.Algebra.Matrices.SpectralBounds
+public import TMO.Shared.PairSums.SparseTriple
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 

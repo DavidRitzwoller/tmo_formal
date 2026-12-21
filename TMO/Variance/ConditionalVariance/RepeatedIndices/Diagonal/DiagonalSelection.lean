@@ -6,8 +6,7 @@ Authors: David Ritzwoller
 module
 
 public import TMO.Variance.ConditionalVariance.RepeatedIndices.EqualPairContribution
-public import ELU.Probability.GramCovarianceContraction
-public import ELU.Algebra.SparseTriple
+public import ELU.Probability.Gaussian.Comparison.GramCovarianceContraction
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 

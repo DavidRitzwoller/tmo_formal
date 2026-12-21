@@ -6,7 +6,7 @@ Authors: David Ritzwoller
 module
 
 public import TMO.Bias.Residualization.CorrectionRegime
-public import ELU.Probability.GaussianGramReference
+public import TMO.Bias.RarePairs.GaussianGramReference
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 

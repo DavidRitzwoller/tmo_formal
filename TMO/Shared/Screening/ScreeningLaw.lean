@@ -7,8 +7,8 @@ module
 
 public import TMO.Shared.GaussianRepresentation.OracleRotation
 public import TMO.Shared.Projection.WeightedProjection
-public import ELU.Probability.GaussianGramTail
-public import ELU.Probability.WeightedSelection
+public import ELU.Probability.Gaussian.GramMatrices.Tails.GaussianGramTail
+public import ELU.Probability.Conditional.WeightedSelection
 public import Mathlib.Analysis.Calculus.Deriv.Basic
 
 /-!

@@ -6,9 +6,9 @@ Authors: David Ritzwoller
 module
 
 public import TMO.Variance.PopulationOracle.PopulationScreening
-public import ELU.Algebra.PairContractions
-public import ELU.Probability.SelectedGaussianProducts
-public import ELU.Probability.PairVariance
+public import ELU.Algebra.FiniteSums.PairContractions
+public import ELU.Probability.Conditional.SelectedGaussianProducts
+public import ELU.Probability.Conditional.PairVariance
 import Mathlib.Tactic.Ring
 
 /-!

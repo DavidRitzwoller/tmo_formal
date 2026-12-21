@@ -7,7 +7,7 @@ module
 
 public import TMO.Model.Asymptotics
 public import TMO.Shared.Projection.Projection
-public import ELU.Probability.ResidualScales
+public import ELU.Algebra.Matrices.ResidualScales
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring

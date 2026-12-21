@@ -7,7 +7,7 @@ module
 
 public import TMO.Shared.GaussianRepresentation.OracleScreen
 public import TMO.Shared.Covariance.CenteredBounds
-public import ELU.Probability.GaussianGramApproximation
+public import ELU.Probability.Gaussian.GramMatrices.Comparison.GaussianGramApproximation
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 

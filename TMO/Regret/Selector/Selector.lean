@@ -6,9 +6,9 @@ Authors: David Ritzwoller
 module
 
 public import TMO.Regret.Grid.RegretGrid
-public import ELU.Analysis.WeightedRMS
-public import ELU.Probability.SampleCovariance
-public import ELU.Probability.MeasurableOptimizer
+public import ELU.Statistics.Decision.WeightedRMS
+public import ELU.Statistics.Covariance.SampleCovariance
+public import ELU.Statistics.Selection.MeasurableOptimizer
 
 /-!
 # The feasible regularized selector

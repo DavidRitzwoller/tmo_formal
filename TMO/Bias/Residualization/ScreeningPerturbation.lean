@@ -6,8 +6,8 @@ Authors: David Ritzwoller
 module
 
 public import TMO.Bias.Residualization.ScaleCancellation
-public import ELU.Probability.GaussianGramPerturbation
-import ELU.Probability.ProjectionBounds
+public import ELU.Probability.Gaussian.GramMatrices.Comparison.GaussianGramPerturbation
+import ELU.Algebra.Projections.ProjectionBounds
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 

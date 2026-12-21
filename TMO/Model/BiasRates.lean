@@ -6,7 +6,7 @@ Authors: David Ritzwoller
 module
 
 public import TMO.Model.Asymptotics
-public import ELU.Analysis.LogSquareBound
+public import ELU.Analysis.Inequalities.LogSquareBound
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 

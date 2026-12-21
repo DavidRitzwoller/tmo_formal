@@ -6,6 +6,7 @@ Authors: David Ritzwoller
 module
 
 public import TMO.Regret.OracleBank.AnchorMoments
+public import TMO.Regret.OracleBank.BlockReplacement
 import Mathlib.Tactic.Linarith
 
 /-!
@@ -47,7 +48,7 @@ theorem Model.bank_block_loss (hm : 0 < m) (hd : m ≤ d) (δ : ℝ) {R V : ℝ}
   intro e
   let f := e.trans (Fin.succEmb d)
   have hg := M.anchorColumns_array f
-  have hb := ha.block_replacement (M.blockWeight_choice δ f) hg
+  have hb := TMO.MatrixChoice.block_replacement ha (M.blockWeight_choice δ f) hg
     (M.anchor_independent δ f) M.centered_psd (M.outcomes.psd.submatrix f)
     (fun j ↦ M.outcomes.diagonal (f j)) hm (M.anchor_square_sum f)
     (Z := fun Y j ↦ M.bankValues δ Y (e j)) (R := R) (fun j ↦ hz (e j))

@@ -7,7 +7,7 @@ module
 
 public import TMO.Regret.Calibration.RegretReduction
 public import TMO.Regret.Selector.SampleSeparation
-public import ELU.Analysis.PenaltyCalibration
+public import TMO.Regret.Calibration.PenaltyCalibration
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 

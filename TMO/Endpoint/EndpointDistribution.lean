@@ -6,7 +6,7 @@ Authors: David Ritzwoller
 module
 
 public import TMO.Endpoint.EndpointScores
-public import ELU.Probability.GaussianEmpiricalCDF
+public import ELU.Statistics.EmpiricalDistributions.GaussianEmpiricalCDF
 import Mathlib.Tactic.Ring
 
 /-!

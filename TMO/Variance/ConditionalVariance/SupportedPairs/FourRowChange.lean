@@ -6,7 +6,7 @@ Authors: David Ritzwoller
 module
 
 public import TMO.Variance.ConditionalVariance.SupportedPairs.FourRowBounds
-public import ELU.Probability.MarginalEndpoints
+public import ELU.Probability.Gaussian.Perturbation.PairedArrays.MarginalEndpoints
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 

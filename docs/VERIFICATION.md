@@ -7,3 +7,5 @@ Run `python3 scripts/check.py --inventory-only` for the index and pins. It check
 Use `python3 scripts/check.py dev TMO.Model.Estimator examples/Estimator.lean` for a focused build. Run `python3 scripts/check.py integration` for the full paper check. Any open entry prevents acceptance. A plain invocation also runs the ELU suite.
 
 The [compiled audit](../scripts/Audit.lean) checks registered theorem names and defining modules. It checks transitive axioms of project and imported ELU declarations against `propext`, `Classical.choice` and `Quot.sound`. The bundled leanchecker replays TMO relative to imports. ELU requires its own replay. Mathematical correspondence and independent human review are separate.
+
+Use a fresh package build after moving files. LeanChecker looks for compiled modules throughout its search path. If a checkout contains artifacts for obsolete TMO module names, `lake clean TMO` clears the paper package's build products. Rebuild before replay. The checks on the ELU input links use the same exact revision as Lake.

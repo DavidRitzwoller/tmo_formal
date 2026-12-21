@@ -6,7 +6,7 @@ Authors: David Ritzwoller
 module
 
 public import TMO.Variance.PopulationOracle.PopulationScreening
-public import ELU.Probability.VarianceComponents
+public import ELU.Probability.Conditional.VarianceComponents
 
 /-!
 # The standard deviation reduction for Lemma 4.3

@@ -6,6 +6,7 @@ Authors: David Ritzwoller
 module
 
 public import TMO.Variance.ConditionalVariance.RepeatedIndices.BlockMarginalBound
+public import TMO.Shared.PairSums.EqualPairBound
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring

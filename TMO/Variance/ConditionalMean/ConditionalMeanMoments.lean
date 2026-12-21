@@ -6,8 +6,8 @@ Authors: David Ritzwoller
 module
 
 public import TMO.Bias.Residualization.CorrectionRegime
-public import ELU.Probability.GaussianProductFourth
-public import ELU.Probability.WeightedLocalNorm
+public import ELU.Probability.Gaussian.Moments.GaussianProductFourth
+public import ELU.Analysis.Series.WeightedLocalNorm
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 

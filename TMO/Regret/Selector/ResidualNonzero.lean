@@ -6,8 +6,8 @@ Authors: David Ritzwoller
 module
 
 public import TMO.Shared.Projection.Projection
-import ELU.Probability.GaussianAtomless
-import ELU.Probability.Atomless
+import ELU.Probability.Gaussian.Arrays.GaussianAtomless
+import ELU.Probability.Distributions.Atomless
 
 /-!
 # Nonzero residuals for the sample correlation denominators

@@ -1,5 +1,5 @@
 import TMO.Regret.FeasibleTransfer.TransferClasses
-import ELU.Algebra.SharedPairSum
+import ELU.Algebra.FiniteSums.SharedPairSum
 
 open ELU TMO MeasureTheory ProbabilityTheory Finset
 

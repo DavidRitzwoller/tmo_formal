@@ -6,7 +6,7 @@ Authors: David Ritzwoller
 module
 
 public import TMO.Variance.ConditionalVariance.NullPairs.NullPairGeometry
-public import ELU.Algebra.SparseCompletion
+public import TMO.Shared.PairSums.SparseCompletion
 import Mathlib.Tactic.Linarith
 
 /-!

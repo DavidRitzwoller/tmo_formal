@@ -7,7 +7,7 @@ module
 
 public import TMO.Regret.OracleBank.BankOracle
 public import TMO.Regret.Grid.GridBias
-public import ELU.Probability.CalibratedRegret
+public import ELU.Statistics.Selection.CalibratedRegret
 import Mathlib.Tactic.Linarith
 
 /-!

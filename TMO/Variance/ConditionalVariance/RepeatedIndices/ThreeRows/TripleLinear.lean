@@ -6,7 +6,7 @@ Authors: David Ritzwoller
 module
 
 public import TMO.Variance.ConditionalVariance.RepeatedIndices.ThreeRows.ThreeRowBlock
-public import ELU.Algebra.TripleCancellation
+public import ELU.Algebra.FiniteSums.TripleCancellation
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 

@@ -6,7 +6,7 @@ Authors: David Ritzwoller
 module
 
 public import TMO.Model.Model
-public import ELU.Probability.SampleMean
+public import ELU.Statistics.Regression.SampleMean
 import Mathlib.MeasureTheory.Function.LpSeminorm.Indicator
 import Mathlib.MeasureTheory.Function.LpSeminorm.CompareExp
 import Mathlib.Tactic.FunProp

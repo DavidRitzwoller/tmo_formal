@@ -6,7 +6,7 @@ Authors: David Ritzwoller
 module
 
 public import TMO.Regret.FeasibleTransfer.ThreeRows.TransferCorrection
-public import ELU.Algebra.SharedPairSum
+public import ELU.Algebra.FiniteSums.SharedPairSum
 import Mathlib.Tactic.Ring
 
 /-!

@@ -7,7 +7,7 @@ module
 
 public import TMO.Regret.Calibration.SharedSelection
 public import TMO.Regret.Calibration.BankScaleLower
-public import ELU.Probability.SelectionEnergy
+public import TMO.Regret.SelectionComparison.SelectionEnergy
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
@@ -33,7 +33,7 @@ theorem BankRegime.scale_tail (h : BankRegime M) (he : ε ∈ Set.Ioc (0 : ℝ) 
   have hz (i j) (h0 : M.units.mat i j = 0) : M.P.real (M.anchorEvent δ e i j) = M.H δ 1 0 := by
     rw [M.anchorEvent_zero h.outcomes, M.population_H, h0]
   have hs := (div_le_iff₀ M.n_pos).mp h.support_rate
-  have ht := (M.anchor_selection δ e).energy_tail (by have := M.three_le; omega)
+  have ht := TMO.SelectionMatrix.energy_tail (M.anchor_selection δ e) (by have := M.three_le; omega)
     M.units.posDef b.lower M.units.lower M.units.mat M.sparse (M.H_range δ 1 0) hz
     (M.anchor_cov_zero δ e) he (K := 0) le_rfl (sq_nonneg M.regretRate) (by linarith) (by
       intro i j k hij hik hjk

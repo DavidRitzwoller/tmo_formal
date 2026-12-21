@@ -6,9 +6,9 @@ Authors: David Ritzwoller
 module
 
 public import TMO.Shared.Covariance.AuxiliaryScales
-public import ELU.Probability.CovarianceEntries
-public import ELU.Probability.CenteredCovariance
-public import ELU.Probability.SpectralCubic
+public import ELU.Algebra.Matrices.CovarianceEntries
+public import ELU.Algebra.Projections.CenteredCovariance
+public import ELU.Algebra.Projections.SpectralCubic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring

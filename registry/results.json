@@ -7,7 +7,8 @@
     "file": "TMO/Reparametrization.lean",
     "theorem": "reparametrization",
     "examples": [
-      "examples/Independent.lean"
+      "examples/Independent.lean",
+      "examples/Estimator.lean"
     ]
   },
   {
@@ -19,7 +20,8 @@
     "theorem": "bias_approximation",
     "examples": [
       "examples/Independent.lean",
-      "examples/Bias.lean"
+      "examples/Bias.lean",
+      "examples/RareReference.lean"
     ]
   },
   {
@@ -31,7 +33,11 @@
     "theorem": "standard_deviation_bound",
     "examples": [
       "examples/Independent.lean",
-      "examples/Variance.lean"
+      "examples/Variance.lean",
+      "examples/Shared/EqualPairBound.lean",
+      "examples/Shared/InteractionAverage.lean",
+      "examples/Shared/SparseCrossRate.lean",
+      "examples/Shared/SparseTriple.lean"
     ]
   },
   {
@@ -55,7 +61,15 @@
     "examples": [
       "examples/Minimax.lean",
       "examples/MatchingLower.lean",
-      "examples/MinimaxOptimality.lean"
+      "examples/MinimaxOptimality.lean",
+      "examples/Minimax/MatchCoefficient.lean",
+      "examples/Minimax/MatchingConvergence.lean",
+      "examples/Minimax/MatchingDistance.lean",
+      "examples/Minimax/MatchingExperiment.lean",
+      "examples/Minimax/MatchingLaplace.lean",
+      "examples/Minimax/MatchingLayers.lean",
+      "examples/Minimax/MatchingMinimax.lean",
+      "examples/Minimax/RestrictedExperiment.lean"
     ]
   },
   {
@@ -74,7 +88,26 @@
       "examples/TransferRepeated.lean",
       "examples/TransferTriple.lean",
       "examples/ConsistentRegretMinimization.lean",
-      "examples/Independent.lean"
+      "examples/Independent.lean",
+      "examples/AnchorCrossing.lean",
+      "examples/BankApproximation.lean",
+      "examples/OutcomeOrder.lean",
+      "examples/Regret/FourRows/GramFourRate.lean",
+      "examples/Regret/FourRows/GramPairRectangle.lean",
+      "examples/Regret/ThreeRows/GramPairTaylor.lean",
+      "examples/Regret/GramSelectionBound.lean",
+      "examples/Regret/FourRows/IdentityInteraction.lean",
+      "examples/Regret/FourRows/MarginalRectangle.lean",
+      "examples/Regret/FourRows/PairRectangle.lean",
+      "examples/Regret/FourRows/PairRectangleRate.lean",
+      "examples/Regret/PenaltyGap.lean",
+      "examples/Regret/FourRows/PositionalRate.lean",
+      "examples/Regret/FourRows/QuadRate.lean",
+      "examples/Regret/ContrastLoss.lean",
+      "examples/Regret/SelectionEnergy.lean",
+      "examples/Regret/ThreeRows/SharedCosine.lean",
+      "examples/Regret/ThreeRows/SharedGramTransfer.lean",
+      "examples/Regret/FourRows/SingleRectangle.lean"
     ]
   },
   {
@@ -86,7 +119,8 @@
     "theorem": "endpoint_estimation_consistency",
     "examples": [
       "examples/Independent.lean",
-      "examples/EndpointEstimationConsistency.lean"
+      "examples/EndpointEstimationConsistency.lean",
+      "examples/LogProductScale.lean"
     ]
   }
 ]

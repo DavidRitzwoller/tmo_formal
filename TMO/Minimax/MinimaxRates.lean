@@ -6,7 +6,7 @@ Authors: David Ritzwoller
 module
 
 public import TMO.Minimax.MinimaxRisk
-public import ELU.Analysis.LogarithmicOrder
+public import ELU.Asymptotics.Rates.LogarithmicOrder
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 

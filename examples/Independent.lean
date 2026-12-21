@@ -5,7 +5,7 @@ import TMO.BiasApproximation
 import TMO.Shared.Projection.WeightedProjection
 import TMO.Reparametrization
 import TMO.Bias.Oracle.OracleApproximation
-import ELU.Probability.GaussianProduct
+import ELU.Probability.Gaussian.Arrays.GaussianProduct
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.NormNum
 

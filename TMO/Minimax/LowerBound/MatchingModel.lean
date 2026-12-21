@@ -6,7 +6,7 @@ Authors: David Ritzwoller
 module
 
 public import TMO.Minimax.MinimaxRisk
-public import ELU.Probability.MatchingMinimax
+public import TMO.Minimax.MatchingExperiment.RestrictedExperiment
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Positivity

@@ -7,7 +7,7 @@ module
 
 public import TMO.Variance.PopulationOracle.PopulationVariance
 public import TMO.Bias.RarePairs.NullScreening
-public import ELU.Probability.PairAverage
+public import ELU.Probability.Conditional.PairAverage
 
 /-!
 # Conditional means in the variance argument
