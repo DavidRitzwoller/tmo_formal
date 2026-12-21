@@ -1,3 +1,5 @@
+import TMO.WeakSelection
+import TMO.NullOutside
 import TMO.FeasibleDecomposition
 import Mathlib.Tactic.Abel
 import TMO.BiasReduction
@@ -30,3 +32,19 @@ example {b : Bounds} {n d s : ℕ} (M : Model b n d s) (δ : ℝ) :
         (M.β δ * M.nullScale + M.sparseEffect δ + M.nullEffect δ) := by
   rw [← M.feasible_decomposition, ← M.bias_decomposition]
   abel
+
+-- The entire scale correction vanishes at zero because the true
+-- reference probability is constant, even as the scale varies.
+example {b : Bounds} {n d s : ℕ} (M : Model b n d s) :
+    M.β 0 = 0 ∧ M.β 0 * M.nullScale = 0 := by
+  have he : M.β 0 = 0 := by
+    simp [Model.β, Model.H, ELU.gaussianGramTail, abs_nonneg]
+  exact ⟨he, by rw [he, zero_mul]⟩
+
+-- Every null pair satisfies the weak-pair estimate.
+example {b : Bounds} {n d s : ℕ} (M : Model b n d s) (hd : 1 ≤ d)
+    (hv : M.D ≤ 1 / 8) (p : M.NullPair) (δ : ℝ) :
+    |M.S p.val.1 p.val.2 δ| ≤ 768 * b.firstR * (M.V * Real.sqrt d) := by
+  rw [M.S_eq_change_H]
+  exact (ELU.abs_integral_mul_le_abs _ _ _).trans
+    (M.weak_selection hd hv _ _ (by rw [p.property]; norm_num) δ)
