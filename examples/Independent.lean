@@ -1,3 +1,4 @@
+import TMO.RiskApproximation
 import TMO.BiasApproximation
 import TMO.WeightedProjection
 import TMO.Reparametrization
@@ -206,5 +207,64 @@ example : ∃ K : ℝ, 0 ≤ K ∧ ∀ᶠ t in atTop,
   refine ⟨K,hK,?_⟩
   filter_upwards [he array_bias_rates] with t ht
   rwa [← array_bias_rate]
+
+-- For the same array the first and third terms of the standard
+-- deviation rate agree. The sparsity term is a fourth root.
+theorem array_risk_rate (t : ℕ) :
+    (array.law t).riskRate 1 = 2 / √(array.n t) +
+      √(log (array.n t : ℝ) / array.n t) + √(1 / √(array.n t)) := by
+  have hn : (0 : ℝ) < array.n t := (array.law t).n_pos
+  rw [Model.riskRate, ← (array.law t).sqrt_floor 1, rpow_one, array_target,
+    one_add_one_eq_two, rpow_two, one_div, inv_inv, Real.sqrt_inv]
+  change (√(array.n t))⁻¹ + √((array.n t : ℝ) * _ * _) + 1 / √(array.n t) +
+    √(((1 : ℕ) : ℝ) * √(array.n t) / array.n t) = _
+  have ht : √(array.n t) / array.n t = 1 / √(array.n t) := by
+    field_simp
+    rw [sq_sqrt hn.le]
+  have hl : (array.n t : ℝ) * (array.n t : ℝ)⁻¹ ^ 2 * log (array.n t : ℝ) =
+      log (array.n t : ℝ) / array.n t := by field_simp
+  rw [Nat.cast_one, one_mul, ht, hl]
+  ring
+
+example : ∃ K : ℝ, 0 ≤ K ∧ ∀ᶠ t in atTop,
+    sSup ((fun δ ↦ √(Var[fun Y ↦ estimate Y 0 δ; (array.law t).P]) / (array.law t).V) ''
+      (array.law t).thresholds 1) ≤ K * (2 / √(array.n t) +
+        √(log (array.n t : ℝ) / array.n t) + √(1 / √(array.n t))) := by
+  obtain ⟨K,hK,he⟩ := standard_deviation_bound.{0} bounds 1 zero_lt_one le_rfl
+  refine ⟨K,hK,?_⟩
+  filter_upwards [he array_bias_rates] with t ht
+  rwa [← array_risk_rate]
+
+-- The diagonal pairs alone contribute to the Gaussian approximation.
+noncomputable def diagonalBias (t : ℕ) (δ : ℝ) : ℝ :=
+  gaussianTail δ 1 ((array.law t).v₀ * 2) - gaussianTail δ 0 (array.law t).v₀ - 1
+
+theorem array_relative_bias (t : ℕ) (δ : ℝ) :
+    |(array.law t).B δ| / (array.law t).V = |diagonalBias t δ| := by
+  let M := array.law t
+  have hn := (array.law t).n_pos
+  have hu (i j : Fin (array.n t)) : M.units.mat i j = if i = j then 1 else 0 :=
+    Matrix.one_apply
+  have he (i : Fin (array.n t)) :
+      (∑ j, M.units.mat i j * (M.Q i j δ - 1)) = diagonalBias t δ := by
+    simp only [hu, ite_mul, zero_mul, one_mul, sum_ite_eq, mem_univ, ite_true]
+    rw [Model.Q, M.units.diagonal, one_pow, one_add_one_eq_two]
+    rfl
+  have hB : M.B δ = diagonalBias t δ * M.V := by
+    change (∑ i, ∑ j, M.units.mat i j * (M.Q i j δ - 1)) / (array.n t : ℝ) ^ 2 = _
+    rw [show M.V = 1 / (array.n t : ℝ) from array_target t]
+    simp only [he, sum_const, card_univ, Fintype.card_fin, nsmul_eq_mul]
+    field_simp
+  change |M.B δ| / M.V = _
+  rw [hB, abs_mul, abs_of_pos M.target_pos, mul_div_cancel_right₀ _ M.target_pos.ne']
+
+example : ∃ K : ℝ, 0 ≤ K ∧ ∀ᶠ t in atTop,
+    sSup ((fun δ ↦ abs ((array.law t).risk δ - |diagonalBias t δ|)) ''
+      (array.law t).thresholds 1) ≤ K * (2 / √(array.n t) +
+        √(log (array.n t : ℝ) / array.n t) + √(1 / √(array.n t))) := by
+  obtain ⟨K,hK,he⟩ := risk_approximation.{0} bounds 1 zero_lt_one le_rfl
+  refine ⟨K,hK,?_⟩
+  filter_upwards [he array_bias_rates] with t ht
+  simpa only [array_relative_bias, array_risk_rate] using ht
 
 end IndependentExample

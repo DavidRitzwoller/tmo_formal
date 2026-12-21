@@ -26,19 +26,24 @@
     "number": "Lemma 4.3",
     "title": "Standard Deviation Bound",
     "source": "lem: variance bound",
-    "status": "open",
-    "file": null,
-    "theorem": null,
-    "examples": []
+    "status": "closed",
+    "file": "TMO/StandardDeviationBound.lean",
+    "theorem": "standard_deviation_bound",
+    "examples": [
+      "examples/Independent.lean",
+      "examples/Variance.lean"
+    ]
   },
   {
     "number": "Theorem 4.1",
     "title": "Risk Approximation",
     "source": "thm: risk approximation",
-    "status": "open",
-    "file": null,
-    "theorem": null,
-    "examples": []
+    "status": "closed",
+    "file": "TMO/RiskApproximation.lean",
+    "theorem": "risk_approximation",
+    "examples": [
+      "examples/Independent.lean"
+    ]
   },
   {
     "number": "Theorem 4.2",

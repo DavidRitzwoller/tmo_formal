@@ -18,7 +18,7 @@ The [registry](../registry/results.json) distinguishes open statements from prov
 
 - [Estimator](../TMO/Estimator.lean) implements the simplified estimator in the displays labeled `eq: baseline auxiliary covariance statistic`, `eq: baseline auxiliary covariance residuals` and `eq: V hat`. The [boundary example](../examples/Estimator.lean) retains an exact tie and then removes the last diagonal entry.
 - [Model](../TMO/Model.lean) uses the law of the data. The outcome-specific common means can be arbitrary. The bounds on the two quadratic forms and on absolute row sums use fixed constants across laws. The variance expression in `eq: objective` agrees with the actual variance by [Model.variance_mean](../TMO/Moments.lean). This module also proves square integrability of each screened estimator. The [independent Gaussian example](../examples/Independent.lean) constructs the model and evaluates the variance for all sample sizes of at least three.
-- [Risk](../TMO/Risk.lean) follows `eq: risk decomposition` and `eq: risk approximation reduction`. The formal inequality holds separately for every threshold in the specified set with a common constant. The finite assembly `Model.risk_of_bias_sd` still requires the estimates of Lemmas 4.2 and 4.3.
+- [Risk](../TMO/Risk.lean) follows `eq: risk decomposition` and `eq: risk approximation reduction`. The formal inequality holds separately for every threshold in the specified set with a common constant. Theorem 4.1 supplies the estimates of Lemmas 4.2 and 4.3 to the finite implication `Model.risk_of_bias_sd`.
 - [Thresholds](../TMO/Thresholds.lean) proves that every row has a null partner. The constraints are exactly those of the finite maximum, since the maximum is at most a level if and only if every entry is at most that level.
 
 ### Lemma 4.1(i)
@@ -146,3 +146,11 @@ The ELU transport argument applies the derivative inequalities to the logarithm 
 [NullWeightSums](../TMO/NullWeightSums.lean) applies ELU P97 and the squared row bounds. [NullCrossRate](../TMO/NullCrossRate.lean) proves `Model.classFour_bound` with the three terms of the fourth class. The [examples](../examples/Variance.lean) check the marginal remainder at a zero cross entry and the restricted linear term at equal dimensions and sparsity one.
 
 [ConditionalVarianceBound](../TMO/ConditionalVarianceBound.lean) combines the four classes and adds the centered contribution. Its `Model.meanCondVar_bound` is part (iii) of `lem: variance approximation components`. All constants are functions of the original model bounds.
+
+### Standard deviation and risk
+
+[VarianceNormalization](../TMO/VarianceNormalization.lean) divides the two standard deviations by the positive target, compares the conditional mean error to the four terms of `eq: mathcal V` and proves the three estimates in the final part of the proof of Lemma 4.3. The two smallness bounds used to compare rates follow separately from `BiasRates.rate`.
+
+[StandardDeviationBound](../TMO/StandardDeviationBound.lean#L70) proves `TMO.standard_deviation_bound` for a fixed positive index at most one. It uses the variance reduction, the three bounds and the nonempty ray from Lemma 4.1. The constant is chosen before the law array, growth filter and threshold.
+
+[RiskApproximation](../TMO/RiskApproximation.lean#L37) proves `TMO.risk_approximation` by applying the bias and standard deviation bounds to the finite bias-variance inequality. The approximation is the absolute signed Gaussian bias divided by the target. The left side takes the supremum of the absolute difference over the entire threshold ray. The [independent example](../examples/Independent.lean) evaluates both bounds for equal dimensions, an identity spatial matrix and index one. It reduces the relative absolute bias approximation to a single diagonal tail difference.

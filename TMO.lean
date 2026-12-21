@@ -116,3 +116,6 @@ public import TMO.NullEndpointMoments
 public import TMO.NullWeightSums
 public import TMO.NullCrossRate
 public import TMO.ConditionalVarianceBound
+public import TMO.VarianceNormalization
+public import TMO.StandardDeviationBound
+public import TMO.RiskApproximation
