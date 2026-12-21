@@ -82,3 +82,11 @@ public import TMO.ClippingBound
 public import TMO.PairSymmetries
 public import TMO.BlockMarginalBound
 public import TMO.EqualPairContribution
+public import TMO.DiagonalSelection
+public import TMO.ClippedComparison
+public import TMO.WeightedBlockSquares
+public import TMO.DiagonalMass
+public import TMO.DiagonalChange
+public import TMO.DiagonalTerm
+public import TMO.DiagonalAggregate
+public import TMO.DiagonalRate

@@ -1,3 +1,5 @@
+import TMO.DiagonalRate
+import Mathlib.Tactic.FieldSimp
 import TMO.EqualPairContribution
 import Mathlib.Tactic.Ring
 import TMO.ClippingBound
@@ -85,3 +87,19 @@ example {b : Bounds} {n d s : ℕ} (M : Model b n d s) (i k : Fin n)
   rw [M.Ψ_right, M.population_Ψ, Model.populationDependence, eventCov,
     Set.inter_self, M.population_H, hik]
   ring
+
+-- At equal dimensions and sparsity one, the diagonal part divided by
+-- the squared target has the inverse square root rate.
+example {b : Bounds} {n : ℕ} (M : Model b n n 1) (h : VarianceRegime M)
+    {η δ : ℝ} (h0 : 0 ≤ η) (h1 : η ≤ 1) (hδ : δ ∈ M.thresholds η) :
+    |quadPart (fun i j k l ↦ i = j ∨ k = l) (M.clippedTerm δ)| / M.V ^ 2 ≤
+      (2 * b.diagonalRowConstant / b.c ^ 2) / Real.sqrt n := by
+  have ht := M.diagonal_pair_bound h h0 h1 hδ
+  have hn := M.n_pos
+  have hp := M.target_pos
+  have hc := b.lower
+  have hs : 0 < Real.sqrt n := Real.sqrt_pos.mpr hn
+  refine (div_le_div_of_nonneg_right ht (sq_nonneg _)).trans_eq ?_
+  rw [Nat.cast_one, one_mul]
+  field_simp
+  rw [Real.sq_sqrt hn.le]
