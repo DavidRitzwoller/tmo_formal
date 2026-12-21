@@ -2,8 +2,6 @@
 
 This repository contains Lean 4 proofs of the three lemmas and four theorems in Sections 4 and 5 of [*Using Multiple Outcomes to Adjust Standard Errors for Spatial Correlation*](https://arxiv.org/abs/2504.13295) by Stefano DellaVigna, Guido Imbens, Woojin Kim, and David M. Ritzwoller.
 
-See [here](examples/Independent.lean) for a worked example.
-
 ## Proofs
 
 To follow a result from the paper, find its number below. The first link opens the statement and proof in Lean. The proof guide explains the assumptions and walks through the argument.
