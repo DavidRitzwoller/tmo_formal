@@ -90,3 +90,10 @@ public import TMO.DiagonalChange
 public import TMO.DiagonalTerm
 public import TMO.DiagonalAggregate
 public import TMO.DiagonalRate
+public import TMO.ThreeRowBlock
+public import TMO.TripleLinear
+public import TMO.TripleRemainder
+public import TMO.TripleAggregate
+public import TMO.ConditionalVarianceRate
+public import TMO.TripleRate
+public import TMO.RepeatedContribution

@@ -1,3 +1,4 @@
+import TMO.RepeatedContribution
 import TMO.DiagonalRate
 import Mathlib.Tactic.FieldSimp
 import TMO.EqualPairContribution
@@ -103,3 +104,14 @@ example {b : Bounds} {n : ℕ} (M : Model b n n 1) (h : VarianceRegime M)
   rw [Nat.cast_one, one_mul]
   field_simp
   rw [Real.sq_sqrt hn.le]
+
+-- At the endpoint the variance rate has the full first power of V
+-- in the marginal term and the second power in the logarithmic term.
+example {b : Bounds} {n d s : ℕ} (M : Model b n d s) (h : VarianceRegime M)
+    {δ : ℝ} (hδ : δ ∈ M.thresholds 1) :
+    |M.classTwo δ| / M.V ^ 2 ≤ b.repeatedConstant *
+      (M.V + s * Real.sqrt d / n + d * M.V ^ 2 * Real.log M.V⁻¹) := by
+  have ht := M.classTwo_bound h zero_le_one le_rfl hδ
+  rw [Model.conditionalRate, Real.rpow_one, one_add_one_eq_two, Real.rpow_two] at ht
+  rw [div_le_iff₀ (sq_pos_of_pos M.target_pos)]
+  exact ht.trans_eq (by ring)
