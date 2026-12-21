@@ -37,6 +37,10 @@ class ProofIndexTests(unittest.TestCase):
         path.write_text(path.read_text() + "\n[Missing component](Shared/Absent)\n")
         self.reject("Broken local link")
 
+    def test_development_guide_link(self):
+        (self.root / "AGENTS.md").write_text("[Missing](docs/Missing.md)\n")
+        self.reject("Broken local link")
+
     def test_result_number(self):
         self.results[2]["number"] = "Theorem 5.1"
         self.reject("misnumbered")
@@ -100,6 +104,9 @@ class ProofIndexTests(unittest.TestCase):
 
     def test_cached_old_path_cannot_enter_replay(self):
         cache = self.root / ".lake/build/lib/lean"
+        check.check_replay_modules(self.root, before_build=True)
+        with self.assertRaisesRegex(ValueError, "lake clean TMO"):
+            check.check_replay_modules(self.root)
         cache.mkdir(parents=True)
         (cache / "TMO.olean").touch()
         for source in (self.root / "TMO").rglob("*.lean"):
@@ -108,6 +115,8 @@ class ProofIndexTests(unittest.TestCase):
             compiled.touch()
         check.check_replay_modules(self.root)
         (cache / "TMO/Estimator.olean").touch()
+        with self.assertRaisesRegex(ValueError, "lake clean TMO"):
+            check.check_replay_modules(self.root, before_build=True)
         with self.assertRaisesRegex(ValueError, "lake clean TMO"):
             check.check_replay_modules(self.root)
 

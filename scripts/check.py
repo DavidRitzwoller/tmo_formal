@@ -140,7 +140,7 @@ def check_results(root):
     public = {str(p.relative_to(root)) for p in (root / "TMO").glob("*.lean")}
     if public != {item["file"] for item in results if item["status"] == "closed"}:
         raise ValueError("Keep only the registered results at the top of TMO")
-    for doc in [root / "README.md", *root.glob("docs/**/*.md"), *root.glob("TMO/**/*.md")]:
+    for doc in [*root.glob("*.md"), *root.glob("docs/**/*.md"), *root.glob("TMO/**/*.md")]:
         for target in re.findall(r"\]\((?!https?://)([^)#]+)", doc.read_text()):
             resolved = (doc.parent / target).resolve()
             if not resolved.is_relative_to(root.resolve()) or not resolved.exists():
@@ -164,11 +164,13 @@ def check_library_references(root, elu):
                 raise ValueError(f"Inactive ELU result in {path.name}: {card}")
 
 
-def check_replay_modules(root):
+def check_replay_modules(root, *, before_build=False):
     """LeanChecker enumerates every compiled module with the specified prefix."""
     expected = {p.relative_to(root).with_suffix(".olean") for p in (root / "TMO").rglob("*.lean")}
     cache = root / ".lake/build/lib/lean"
     actual = {p.relative_to(cache) for p in (cache / "TMO").rglob("*.olean")}
+    if before_build and actual <= expected:
+        return
     if expected != actual or not (cache / "TMO.olean").is_file():
         raise ValueError("TMO build products differ from source modules. "
                          "Use `lake clean TMO` and rebuild before replay.")
@@ -185,6 +187,7 @@ def acceptance(*, integration: bool) -> None:
     lake = shutil.which("lake") or str(Path.home() / ".elan/bin/lake")
     run(sys.executable, "-m", "unittest", "discover", "-s", "tests")
     inventory()
+    check_replay_modules(ROOT, before_build=True)
     run(lake, "build", "--wfail")
     # The installed dependency is pinned independently of any neighboring checkout.
     elu = ROOT / ".lake/packages/ELU"
@@ -205,7 +208,7 @@ def acceptance(*, integration: bool) -> None:
                  *sorted((ROOT / "examples").rglob("*.lean"))]:
         run(lake, "env", "lean", "--json", "-DwarningAsError=true",
             str(path.relative_to(ROOT)), reject_lean_warnings=True)
-    run(lake, "env", "leanchecker", "TMO")
+    run(lake, "env", sys.executable, "scripts/replay.py", "TMO")
     pending = [entry["number"] for entry in json.loads((ROOT / "registry/results.json").read_text())
                if entry["status"] != "closed"]
     if pending:

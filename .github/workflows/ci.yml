@@ -1,0 +1,70 @@
+name: Lean verification
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      level:
+        description: Verification only (no publication)
+        type: choice
+        default: integration
+        options: [integration, release]
+
+concurrency:
+  group: verify-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    env:
+      LEAN_NUM_THREADS: 1
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Read the pinned ELU commit
+        id: elu
+        run: |
+          python3 -I - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, re
+          with open("lake-manifest.json") as f:
+              packages = json.load(f)["packages"]
+          rev, = [p["rev"] for p in packages if p["name"] == "ELU"]
+          if not re.fullmatch("[0-9a-f]{40}", rev):
+              raise SystemExit("Expected one exact ELU commit")
+          print(f"rev={rev}")
+          PY
+      - name: Fetch ELU at the pinned commit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          repository: DavidRitzwoller/EconometricsLeanUtilities
+          ref: ${{ steps.elu.outputs.rev }}
+          path: .lake/packages/ELU
+          ssh-key: ${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && secrets.ELU_READ_KEY || '' }}
+          persist-credentials: false
+      - name: Install pinned Lean and retrieve mathlib cache
+        uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1
+        with:
+          auto-config: false
+          build: false
+          test: false
+          lint: false
+          use-mathlib-cache: true
+          use-github-cache: false
+      - name: Check source, declarations, axioms, examples, and kernel replay
+        env:
+          LEVEL: ${{ inputs.level || 'integration' }}
+        run: python3 scripts/check.py "$LEVEL"
+      - name: Include release evidence in the job log
+        if: inputs.level == 'release'
+        run: |
+          head -n 4 ".lake/verification-$GITHUB_SHA.txt"
+          sha256sum ".lake/verification-$GITHUB_SHA.txt"
