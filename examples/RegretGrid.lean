@@ -1,5 +1,5 @@
-import TMO.GridBias
-import TMO.SampleSeparation
+import TMO.Regret.Grid.GridBias
+import TMO.Regret.Selector.SampleSeparation
 import Mathlib.Tactic.FinCases
 
 open TMO ELU MeasureTheory Finset

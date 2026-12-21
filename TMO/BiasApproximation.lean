@@ -6,8 +6,8 @@ Authors: David Ritzwoller
 module
 
 
-public import TMO.FeasibleCorrection
-public import TMO.OracleApproximation
+public import TMO.Bias.Residualization.FeasibleCorrection
+public import TMO.Bias.Oracle.OracleApproximation
 public import TMO.Reparametrization
 
 /-!

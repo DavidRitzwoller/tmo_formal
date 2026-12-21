@@ -6,8 +6,8 @@ Authors: David Ritzwoller
 module
 
 
-public import TMO.MinimaxEnvelope
-public import TMO.MinimaxLower
+public import TMO.Minimax.UpperBound.MinimaxEnvelope
+public import TMO.Minimax.LowerBound.MinimaxLower
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring

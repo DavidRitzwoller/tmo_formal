@@ -1,5 +1,5 @@
-import TMO.BankBlocks
-import TMO.BankRegime
+import TMO.Regret.OracleBank.BankBlocks
+import TMO.Regret.OracleBank.BankRegime
 
 open TMO ELU MeasureTheory Matrix
 namespace BankBlockExample

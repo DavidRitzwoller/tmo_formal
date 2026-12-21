@@ -1,4 +1,4 @@
-import TMO.ContrastProbability
+import TMO.Regret.OracleBank.ContrastProbability
 
 open TMO MeasureTheory ProbabilityTheory ELU Real
 

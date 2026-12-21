@@ -5,8 +5,8 @@ Authors: David Ritzwoller
 -/
 module
 
-public import TMO.NullProjection
-public import TMO.UnconditionalRate
+public import TMO.Reparametrization.ProjectionStability.NullProjection
+public import TMO.Reparametrization.ModerateDeviations.UnconditionalRate
 
 /-!
 # Reparametrization

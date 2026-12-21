@@ -1,8 +1,8 @@
-import TMO.WeakSelection
-import TMO.NullOutside
-import TMO.FeasibleDecomposition
+import TMO.Bias.Residualization.WeakSelection
+import TMO.Bias.RarePairs.NullOutside
+import TMO.Bias.Residualization.FeasibleDecomposition
 import Mathlib.Tactic.Abel
-import TMO.BiasReduction
+import TMO.Bias.Decomposition.BiasReduction
 
 open TMO MeasureTheory ProbabilityTheory
 

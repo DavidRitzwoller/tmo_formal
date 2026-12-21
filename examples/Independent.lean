@@ -2,9 +2,9 @@ import TMO.RiskApproximation
 import TMO.EndpointEstimationConsistency
 import TMO.ConsistentRegretMinimization
 import TMO.BiasApproximation
-import TMO.WeightedProjection
+import TMO.Shared.Projection.WeightedProjection
 import TMO.Reparametrization
-import TMO.OracleApproximation
+import TMO.Bias.Oracle.OracleApproximation
 import ELU.Probability.GaussianProduct
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.NormNum

@@ -6,7 +6,7 @@ Authors: David Ritzwoller
 module
 
 
-public import TMO.VarianceNormalization
+public import TMO.Variance.VarianceNormalization
 public import TMO.Reparametrization
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring

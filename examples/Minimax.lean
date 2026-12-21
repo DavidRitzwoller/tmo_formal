@@ -1,4 +1,4 @@
-import TMO.MinimaxRisk
+import TMO.Minimax.MinimaxRisk
 
 open ELU TMO MeasureTheory
 open scoped ENNReal

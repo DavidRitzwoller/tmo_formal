@@ -1,4 +1,4 @@
-import TMO.MinimaxLower
+import TMO.Minimax.LowerBound.MinimaxLower
 
 open TMO Filter Real
 

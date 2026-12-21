@@ -1,4 +1,4 @@
-import TMO.AnchorCrossing
+import TMO.Regret.SelectionComparison.AnchorCrossing
 
 open ELU TMO MeasureTheory
 

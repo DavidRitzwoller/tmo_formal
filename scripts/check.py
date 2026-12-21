@@ -62,6 +62,16 @@ def check_modules(root):
                          (root / "TMO.lean").read_text(), re.M)
     if not modules or len(imports) != len(modules) or set(imports) != modules:
         raise ValueError("Root imports must cover each library module exactly once")
+    # A stale build cache can otherwise hide a reference to a pre-move module.
+    for path in [*files, *(root / "examples").rglob("*.lean")]:
+        area = path.relative_to(root).parts[:2]
+        for name in re.findall(r"^(?:(?:public|meta|private)\s+)*import\s+(?:all\s+)?"
+                               r"(TMO(?:\.[\w.]+)?)\b", path.read_text(), re.M):
+            if name != "TMO" and name not in modules:
+                raise ValueError(f"Missing paper import {name} in {path}")
+            if area in {("TMO", "Model"), ("TMO", "Shared")} and not name.startswith(
+                    ("TMO.Model.", "TMO.Shared.")):
+                raise ValueError(f"Common module imports a proof component {name} in {path}")
     return len(files)
 
 
@@ -91,9 +101,18 @@ def check_results(root):
                    if re.match(r"^theorem " + re.escape(name) + r"\b", line)]
         if len(matches) != 1 or f"[{number}]({path}#L{matches[0]})" not in readme:
             raise ValueError(f"Broken proof link for {number} ({name})")
+        guide = f"docs/proofs/{Path(path).stem}.md"
+        if not (root / guide).is_file() or f"]({guide})" not in readme:
+            raise ValueError(f"Missing proof guide for {number}")
+        text = (root / guide).read_text()
+        if f"](../../{path}#L{matches[0]})" not in text or item["source"] not in text:
+            raise ValueError(f"Stale proof guide for {number}")
         for example in item["examples"]:
             if not (root / example).is_file():
                 raise ValueError(f"Missing example for {number}")
+    public = {str(p.relative_to(root)) for p in (root / "TMO").glob("*.lean")}
+    if public != {item["file"] for item in results if item["status"] == "closed"}:
+        raise ValueError("Keep only the registered results at the top of TMO")
     for doc in [root / "README.md", *root.glob("docs/**/*.md")]:
         for target in re.findall(r"\]\((?!https?://)([^)#]+)", doc.read_text()):
             resolved = (doc.parent / target).resolve()

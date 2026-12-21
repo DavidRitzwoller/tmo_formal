@@ -1,4 +1,4 @@
-import TMO.TransferTriple
+import TMO.Regret.FeasibleTransfer.ThreeRows.TransferTriple
 
 open TMO ELU Filter
 

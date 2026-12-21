@@ -1,4 +1,4 @@
-import TMO.TransferRepeated
+import TMO.Regret.FeasibleTransfer.RepeatedIndices.TransferRepeated
 
 open TMO ELU Filter
 

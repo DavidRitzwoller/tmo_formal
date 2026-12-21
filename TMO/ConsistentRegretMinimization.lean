@@ -6,8 +6,8 @@ Authors: David Ritzwoller
 module
 
 
-public import TMO.TransferVariance
-public import TMO.BankCalibration
+public import TMO.Regret.FeasibleTransfer.TransferVariance
+public import TMO.Regret.Calibration.BankCalibration
 
 /-!
 # Theorem 5.1. Consistent Regret Minimization

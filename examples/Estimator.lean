@@ -1,4 +1,4 @@
-import TMO.Estimator
+import TMO.Model.Estimator
 import Mathlib.Data.Fin.VecNotation
 import Mathlib.Tactic.NormNum
 import Mathlib.Algebra.BigOperators.Fin

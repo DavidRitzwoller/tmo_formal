@@ -46,14 +46,35 @@ class ProofIndexTests(unittest.TestCase):
 
     def test_stale_link(self):
         self.results[0].update(status="closed", theorem="estimate_zero",
-                               file="TMO/Estimator.lean", examples=["examples/Estimator.lean"])
+                               file="TMO/Model/Estimator.lean", examples=["examples/Estimator.lean"])
         self.reject("proof link")
 
     def test_duplicate_import(self):
         root = self.root / "TMO.lean"
-        root.write_text(root.read_text() + "\npublic import TMO.Estimator\n")
+        root.write_text(root.read_text() + "\npublic import TMO.Model.Estimator\n")
         with self.assertRaisesRegex(ValueError, "Root imports"):
             check.check_modules(self.root)
+
+    def test_shared_component_must_be_independent(self):
+        path = self.root / "TMO/Shared/Projection/Projection.lean"
+        path.write_text(path.read_text() + "\npublic import TMO.MinimaxOptimality\n")
+        with self.assertRaisesRegex(ValueError, "Common module"):
+            check.check_modules(self.root)
+
+    def test_example_cannot_import_old_location(self):
+        path = self.root / "examples/Estimator.lean"
+        path.write_text(path.read_text() + "\nimport TMO.Estimator\n")
+        with self.assertRaisesRegex(ValueError, "Missing paper import"):
+            check.check_modules(self.root)
+
+    def test_proof_guide_must_point_to_declaration(self):
+        path = self.root / "docs/proofs/Reparametrization.md"
+        path.write_text(path.read_text().replace("#L", "#line"))
+        self.reject("Stale proof guide")
+
+    def test_supporting_files_live_in_subdirectories(self):
+        (self.root / "TMO/Extra.lean").write_text("import TMO.Model.Model\n")
+        self.reject("top of TMO")
 
     def test_changed_dependency(self):
         path = self.root / "lake-manifest.json"

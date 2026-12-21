@@ -1,4 +1,4 @@
-import TMO.BankApproximation
+import TMO.Regret.OracleBank.BankApproximation
 
 open TMO MeasureTheory ELU Real Filter
 namespace BankApproximationExample

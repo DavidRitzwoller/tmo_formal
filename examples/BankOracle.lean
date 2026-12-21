@@ -1,4 +1,4 @@
-import TMO.BankCalibration
+import TMO.Regret.Calibration.BankCalibration
 
 open TMO ELU Matrix Finset Real
 namespace BankExample

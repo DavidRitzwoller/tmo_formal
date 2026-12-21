@@ -1,4 +1,4 @@
-import TMO.CoupledScreen
+import TMO.Regret.FeasibleTransfer.CoupledScreen
 
 open TMO MeasureTheory ProbabilityTheory ELU
 

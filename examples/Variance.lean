@@ -1,16 +1,16 @@
-import TMO.NullCrossRate
-import TMO.SupportedCrossRate
-import TMO.FourRowMoments
-import TMO.RepeatedContribution
-import TMO.DiagonalRate
+import TMO.Variance.ConditionalVariance.NullPairs.NullCrossRate
+import TMO.Variance.ConditionalVariance.SupportedPairs.SupportedCrossRate
+import TMO.Variance.ConditionalVariance.SupportedPairs.FourRowMoments
+import TMO.Variance.ConditionalVariance.RepeatedIndices.RepeatedContribution
+import TMO.Variance.ConditionalVariance.RepeatedIndices.Diagonal.DiagonalRate
 import Mathlib.Tactic.FieldSimp
-import TMO.EqualPairContribution
+import TMO.Variance.ConditionalVariance.RepeatedIndices.EqualPairContribution
 import Mathlib.Tactic.Ring
-import TMO.ClippingBound
-import TMO.CenteredContribution
-import TMO.ConditionalMeanBound
-import TMO.PopulationSupport
-import TMO.VarianceReduction
+import TMO.Variance.ConditionalVariance.Clipping.ClippingBound
+import TMO.Variance.ConditionalVariance.CenteredContribution
+import TMO.Variance.ConditionalMean.ConditionalMeanBound
+import TMO.Variance.PopulationOracle.PopulationSupport
+import TMO.Variance.VarianceReduction
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Tactic.Linarith
 
