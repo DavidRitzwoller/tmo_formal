@@ -1,5 +1,5 @@
 import TMO.Reparametrization
-import TMO.BiasRates
+import TMO.OracleApproximation
 import ELU.Probability.GaussianProduct
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.NormNum
@@ -152,5 +152,22 @@ theorem array_bias_rates : BiasRates array atTop 1 := by
     rw [Real.sq_sqrt ht.le]
   refine ⟨array_rates.toGrowth, ?_⟩
   simpa only [one_add_one_eq_two, Real.rpow_two, add_zero] using array_rates.projection.add hs
+
+-- For equal dimensions, the uniform error bound simplifies to
+-- a constant times the reciprocal square root of the sample size.
+example : ∃ K : ℝ, 0 ≤ K ∧ ∀ᶠ t in atTop, ∀ (i k : Fin (array.n t)) (δ : ℝ), 0 ≤ δ →
+    |(array.law t).oracleQ i k δ - (array.law t).Q i k δ| ≤ K / √(array.n t) := by
+  obtain ⟨K, hk, ha⟩ := array_rates.toGrowth.oracle_approximation
+  refine ⟨2 * K, by positivity, ?_⟩
+  filter_upwards [ha] with t ht i k δ hδ
+  refine (ht i k δ hδ).trans_eq ?_
+  rw [array_target]
+  have hn : (0 : ℝ) < array.n t := (array.law t).n_pos
+  change K * (1 / √(array.n t) + 1 / (array.n t : ℝ) * √(array.n t)) = _
+  have he : 1 / (array.n t : ℝ) * √(array.n t) = 1 / √(array.n t) := by
+    field_simp
+    rw [sq_sqrt hn.le]
+  rw [he]
+  ring
 
 end IndependentExample

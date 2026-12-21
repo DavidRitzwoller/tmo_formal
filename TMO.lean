@@ -31,3 +31,8 @@ public import TMO.BiasAggregation
 public import TMO.BiasRates
 public import TMO.BiasComponents
 public import TMO.BiasReduction
+public import TMO.OracleRotation
+public import TMO.OracleScales
+public import TMO.OracleParameters
+public import TMO.OracleComparison
+public import TMO.OracleApproximation
