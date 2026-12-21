@@ -157,4 +157,8 @@ The ELU transport argument applies the derivative inequalities to the logarithm 
 
 ### Theorem 4.2
 
-[MinimaxRisk](../TMO/MinimaxRisk.lean) gives the infimum over all measurable functions of the full observed array and the supremum over all admissible laws. ELU P98 uses the extended nonnegative integral, including estimators with infinite loss. The zero estimator bounds the minimax value by one. For the simplified estimator at a fixed threshold, square integrability identifies this definition with the relative risk in Theorem 4.1. The lower bounds remain open.
+[MinimaxRisk](../TMO/MinimaxRisk.lean) gives the infimum over all measurable functions of the full observed array and the supremum over all admissible laws. ELU P98 uses the extended nonnegative integral, including estimators with infinite loss. The zero estimator bounds the minimax value by one. For the simplified estimator at a fixed threshold, square integrability identifies this definition with the relative risk in Theorem 4.1.
+
+[MatchingModel](../TMO/MatchingModel.lean) realizes the Gaussian law for each fixed vector of means and matching weights. The common outcome factor is the identity. The unit factor has the required spectrum, sparsity and balance even after dropping one row. [MatchingLower](../TMO/MatchingLower.lean) embeds this experiment into the full class. ELU P99–P114 supply the two priors, matching comparison, mean integration and testing inequality. The construction uses an ambient even size equal to n or n+1 and retains exactly n observations.
+
+[MinimaxRates](../TMO/MinimaxRates.lean) separates the dimension limits from the laws. [MinimaxLower](../TMO/MinimaxLower.lean) proves part (i) with constants chosen before the arrays. It applies ELU P115–P116 with C₁ = 4/log 2 and an amplitude that fits the common bounds. The comparison uses log²(s) exactly. The [example](../examples/MatchingLower.lean) gives the rate when d ≤ s². Part (ii) remains open.

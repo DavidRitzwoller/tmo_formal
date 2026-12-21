@@ -120,3 +120,7 @@ public import TMO.VarianceNormalization
 public import TMO.StandardDeviationBound
 public import TMO.RiskApproximation
 public import TMO.MinimaxRisk
+public import TMO.MatchingModel
+public import TMO.MatchingLower
+public import TMO.MinimaxRates
+public import TMO.MinimaxLower
