@@ -137,3 +137,6 @@ public import TMO.Selector
 public import TMO.ResidualNonzero
 public import TMO.SampleSeparation
 public import TMO.GridBias
+public import TMO.BankOracle
+public import TMO.RegretReduction
+public import TMO.BankCalibration
