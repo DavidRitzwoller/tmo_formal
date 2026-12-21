@@ -1,3 +1,4 @@
+import TMO.ClippingBound
 import TMO.CenteredContribution
 import TMO.ConditionalMeanBound
 import TMO.PopulationSupport
@@ -63,3 +64,13 @@ example {b : Bounds} {n d s : ℕ} (M : Model b n d s) :
     have := centeredArrayLaw_probability (Fin d) (pairBlock K i j k l)
     simp [Model.Ψ, weightedGramCov, eventCov, weightedGramEvent, abs_nonneg]
   simp [Model.fixedContribution, Model.projectedContribution, Model.selectionChange, hz]
+
+-- With all four labels equal, one retained diagonal increment is
+-- sufficient to eliminate the clipping error for both events.
+example {b : Bounds} {n d s : ℕ} (M : Model b n d s) (δ : ℝ) (Y : Data n d)
+    (i : Fin n) (h : |M.entryChange i i Y| ≤ b.clipRadius) :
+    M.clippingChange δ i i i i Y = 0 := by
+  apply M.clippingChange_zero
+  intro a
+  have he (u : pairRows i i i i) : u.val = i := by simpa [pairRows] using u.property
+  simpa only [Model.blockEntry, he] using h

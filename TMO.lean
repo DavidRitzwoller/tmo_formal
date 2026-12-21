@@ -75,3 +75,7 @@ public import TMO.ConditionalSelectionCovariance
 public import TMO.ConditionalVarianceExpansion
 public import TMO.CenteredSelectionComparison
 public import TMO.CenteredContribution
+public import TMO.ClippedCovariance
+public import TMO.BlockPerturbationMoments
+public import TMO.CovarianceClasses
+public import TMO.ClippingBound
