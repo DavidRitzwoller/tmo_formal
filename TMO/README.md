@@ -1,6 +1,6 @@
-# Guide to the Lean files
+# Lean sources
 
-Each of the seven Lean files here states and proves a main result. Its proof guide follows the manuscript. The folders below group the supporting arguments. See the [dependency map](../docs/DEPENDENCIES.md) for the links between results and [import changes](../docs/MIGRATION.md) for earlier file names.
+[Model](Model) · [Shared arguments](Shared) · [Proof dependencies](../docs/DEPENDENCIES.md)
 
 | Result and proof guide | Lean file | Supporting arguments |
 |---|---|---|
@@ -12,13 +12,11 @@ Each of the seven Lean files here states and proves a main result. Its proof gui
 | [Theorem 5.1](../docs/proofs/ConsistentRegretMinimization.md) | [Consistent regret minimization](ConsistentRegretMinimization.lean) | [Regret](Regret), [grid](Regret/Grid), [selector](Regret/Selector), [oracle bank](Regret/OracleBank), [screen comparison](Regret/SelectionComparison), [feasible transfer](Regret/FeasibleTransfer) and [calibration](Regret/Calibration) |
 | [Theorem 5.2](../docs/proofs/EndpointEstimationConsistency.md) | [Endpoint estimation consistency](EndpointEstimationConsistency.lean) | [Empirical distribution, quartiles and pilot](Endpoint) |
 
-## Common inputs
+## Covariance bounds by index pattern
 
-[Model](Model) contains the experiment, estimator, target and assumptions. [Shared](Shared) contains the [Gaussian representations](Shared/GaussianRepresentation), [covariance bounds](Shared/Covariance), [projection estimates](Shared/Projection), [screening laws](Shared/Screening) and [pair sums](Shared/PairSums). Proofs can also use individual steps of earlier results.
-
-## Finding a covariance calculation
-
-The two longer arguments both classify terms by their indices. Start with the quantity being bounded.
-
-- **Lemma 4.3** bounds the conditional variance of the estimator. The [repeated indices](Variance/ConditionalVariance/RepeatedIndices) include [diagonal terms](Variance/ConditionalVariance/RepeatedIndices/Diagonal) and [three-row terms](Variance/ConditionalVariance/RepeatedIndices/ThreeRows). For distinct indices see [supported pairs](Variance/ConditionalVariance/SupportedPairs) and [null pairs](Variance/ConditionalVariance/NullPairs). The [clipping estimates](Variance/ConditionalVariance/Clipping) control the truncation error.
-- **Theorem 5.1** compares feasible and oracle scores. Start with [repeated indices](Regret/FeasibleTransfer/RepeatedIndices), [three rows](Regret/FeasibleTransfer/ThreeRows) and the [Fourier argument](Regret/FeasibleTransfer/ThreeRows/Fourier). For [four rows](Regret/FeasibleTransfer/FourRows), the steps are [sign symmetry](Regret/FeasibleTransfer/FourRows/Signs), [marginal changes](Regret/FeasibleTransfer/FourRows/Margins), [rectangle bounds](Regret/FeasibleTransfer/FourRows/Rectangles), [sums over positions](Regret/FeasibleTransfer/FourRows/Sums) and [clipping](Regret/FeasibleTransfer/FourRows/Clipping).
+| Case | [Lemma 4.3](Variance/ConditionalVariance) | [Theorem 5.1](Regret/FeasibleTransfer) |
+|---|---|---|
+| Diagonal, equal or reversed pairs | [Repeated indices](Variance/ConditionalVariance/RepeatedIndices) · [Diagonal terms](Variance/ConditionalVariance/RepeatedIndices/Diagonal) | [Repeated indices](Regret/FeasibleTransfer/RepeatedIndices) |
+| Three distinct rows | [Three-row terms](Variance/ConditionalVariance/RepeatedIndices/ThreeRows) | [Three-row terms](Regret/FeasibleTransfer/ThreeRows) · [Fourier inversion](Regret/FeasibleTransfer/ThreeRows/Fourier) |
+| Four distinct rows | [Supported pairs](Variance/ConditionalVariance/SupportedPairs) · [Null pairs](Variance/ConditionalVariance/NullPairs) | [Four-row terms](Regret/FeasibleTransfer/FourRows) · [Sign symmetry](Regret/FeasibleTransfer/FourRows/Signs) · [Margins](Regret/FeasibleTransfer/FourRows/Margins) · [Rectangles](Regret/FeasibleTransfer/FourRows/Rectangles) · [Sums](Regret/FeasibleTransfer/FourRows/Sums) |
+| Clipping | [Conditional variance](Variance/ConditionalVariance/Clipping) | [Feasible scores](Regret/FeasibleTransfer/FourRows/Clipping) |

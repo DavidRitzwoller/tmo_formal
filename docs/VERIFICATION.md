@@ -1,27 +1,27 @@
 # Verification
 
-Use Python 3.11 or newer, Lean 4.37.0 and SSH access to ELU for local builds. The [Lake configuration](../lakefile.toml) and [manifest](../lake-manifest.json) identify the exact dependencies. Install the local hooks with `python3 scripts/install_hooks.py`.
+Local builds use Python 3.11 or newer, Lean 4.37.0 and SSH access to ELU. The [Lake configuration](../lakefile.toml) and [manifest](../lake-manifest.json) pin the dependencies.
 
-## Development
+| Task | Command |
+|---|---|
+| Install hooks in a new checkout | `python3 scripts/install_hooks.py` |
+| Check the index, imports, pins and proof links | `python3 scripts/check.py --inventory-only` |
+| Build selected modules and examples | `python3 scripts/check.py dev TMO.Model.Estimator examples/Estimator.lean` |
+| Test the checkers | `python3 -m unittest discover -s tests` |
+| Verify TMO | `python3 scripts/check.py integration` |
+| Verify TMO and the pinned ELU | `python3 scripts/check.py` |
+| Record release evidence for both packages | `python3 scripts/check.py release` |
 
-Run `python3 scripts/check.py --inventory-only` for the index and pins. It checks that the seven main modules match the registry, that imports refer to current source files and that the model and common constructions do not depend on a proof component. It also checks local links, including the links to theorem declarations in the [proof guides](DEPENDENCIES.md).
+Use focused checks during development. When changing the ELU pin, inspect the manifest diff and check affected imports, [proof links](DEPENDENCIES.md) and examples.
 
-Use `python3 scripts/check.py dev TMO.Model.Estimator examples/Estimator.lean` for a focused build. Substitute the modules and examples affected by the change. When changing an ELU pin, inspect the manifest diff and check affected imports, proof links and examples. For checker changes run `python3 -m unittest discover -s tests` and test the changed behavior on a small target.
+## Pull requests and releases
 
-These checks suffice for routine commits and development pushes. Record what passed and reuse the evidence if the relevant sources, dependencies, toolchain and check scripts are unchanged. Revisit correspondence for claims affected by changes to the statements, assumptions or definitions.
+[CI](../.github/workflows/ci.yml) runs integration on the current PR merge candidate and again on each push to `main`. Require `verify` before merging. Private ELU access requires the read-only Actions secret `ELU_READ_KEY` on a trusted branch. Public ELU access needs no key.
 
-## Integration and release
+Integration checks the registry, builds TMO and all examples, verifies the installed ELU commit and runs the [compiled audit](../scripts/Audit.lean) and [kernel replay](../scripts/replay.py). All seven results must be closed. The audit checks defining modules and permits only `propext`, `Classical.choice` and `Quot.sound` transitively. Replay covers TMO relative to its imports. Retain separate evidence for ELU, manuscript correspondence and human review.
 
-The [CI workflow](../.github/workflows/ci.yml) runs `python3 scripts/check.py integration` on the proposed merge into `main`. Require a passing `verify` check on the up-to-date candidate before merging. A new candidate supersedes the previous run for that PR. After an authorized merge, CI checks the actual commit pushed to `main` again. Review both results. Skip duplicate local runs.
+For an authorized release, run the release check on the exact clean commit and retain `.lake/verification-<commit>.txt`.
 
-CI fetches the exact ELU commit in the manifest. Public ELU access needs no additional credential. While ELU is private, a trusted branch in this repository needs a read-only ELU deploy key stored as the Actions secret `ELU_READ_KEY`. The checkout step uses the key only for fetching ELU. Forks receive no key. A failed checkout blocks verification.
+## Replay failures
 
-Integration runs the validator tests, checks the inventory, builds the paper, verifies the installed ELU revision and proof links, audits declarations, compiles all examples and replays TMO. Any open entry prevents acceptance. Keep the separate ELU verification record for the exact pinned revision.
-
-The [compiled audit](../scripts/Audit.lean) checks registered theorem names and defining modules. It checks transitive axioms of project and imported ELU declarations against `propext`, `Classical.choice` and `Quot.sound`. The bundled leanchecker replays TMO relative to imports. ELU requires its own replay. Mathematical correspondence and independent human review are separate.
-
-Reserve local full checks for an explicit request or a verification problem that focused checks cannot resolve. Plain `python3 scripts/check.py` also runs the entire pinned ELU suite. For a separately authorized release, run `python3 scripts/check.py release` on the exact clean commit and retain `.lake/verification-<commit>.txt`. This runs both suites and publishes nothing.
-
-## Diagnosing replay failures
-
-Integration checks for obsolete compiled modules before building and verifies the complete list after building. If stale files remain after a move, `lake clean TMO` clears the paper package's generated output. Rebuild the affected targets. The [replay runner](../scripts/replay.py) stops LeanChecker after an explicit failure and returns a failed check. Diagnose the affected module with a command such as `lake env leanchecker TMO.Model.Estimator`. A focused retry leaves full acceptance pending.
+After a module move, use `lake clean TMO` only if obsolete build products remain. Rebuild the affected targets. To diagnose one module, run `lake env leanchecker TMO.Model.Estimator` with its module name.
