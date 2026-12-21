@@ -161,3 +161,11 @@ public import TMO.OutcomeOrder
 public import TMO.TransferMean
 public import TMO.CoupledScreen
 public import TMO.BankLevels
+public import TMO.BankScaleLower
+public import TMO.TransferContrast
+public import TMO.TransferProbability
+public import TMO.SharedSelection
+public import TMO.ScaleProbability
+public import TMO.BankBounds
+public import TMO.TransferExpansion
+public import TMO.TransferClasses
