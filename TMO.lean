@@ -101,3 +101,5 @@ public import TMO.FourRowBlock
 public import TMO.FourRowBounds
 public import TMO.FourRowChange
 public import TMO.FourRowMoments
+public import TMO.SupportedCrossWeight
+public import TMO.SupportedCrossRate

@@ -1,3 +1,4 @@
+import TMO.SupportedCrossRate
 import TMO.FourRowMoments
 import TMO.RepeatedContribution
 import TMO.DiagonalRate
@@ -126,3 +127,10 @@ example {b : Bounds} {n d s : ℕ} (M : Model b n d s) (h : VarianceRegime M) (�
   unfold Model.fourCoefficient at ht
   rw [hz] at ht
   simpa [crossSize] using ht
+
+-- With a single possible off-diagonal neighbor, the third class
+-- has a bound independent of the threshold index.
+example {b : Bounds} {n d : ℕ} (M : Model b n d 1) (h : VarianceRegime M) (δ : ℝ) :
+    |M.classThree δ| / M.V ^ 2 ≤ 36 * b.supportCross * (Real.sqrt d / n) := by
+  rw [div_le_iff₀ (sq_pos_of_pos M.target_pos)]
+  exact (M.classThree_bound h δ).trans_eq (by rw [Nat.cast_one]; ring)
