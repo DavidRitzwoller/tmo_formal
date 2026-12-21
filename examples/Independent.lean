@@ -1,4 +1,6 @@
 import TMO.RiskApproximation
+import TMO.EndpointEstimationConsistency
+import TMO.ConsistentRegretMinimization
 import TMO.BiasApproximation
 import TMO.WeightedProjection
 import TMO.Reparametrization
@@ -266,5 +268,86 @@ example : ∃ K : ℝ, 0 ≤ K ∧ ∀ᶠ t in atTop,
   refine ⟨K,hK,?_⟩
   filter_upwards [he array_bias_rates] with t ht
   simpa only [array_relative_bias, array_risk_rate] using ht
+
+-- Use fewer outcomes for Theorem 5.1. For m = t+3 take n = m⁴ and d = m².
+noncomputable def regretArray : ModelArray bounds ℕ where
+  n t := (t + 3) ^ 4
+  d t := (t + 3) ^ 2
+  s _ := 1
+  law t := independent _ _ (le_trans (by omega : 3 ≤ t + 3) (Nat.le_self_pow (by decide) _))
+
+theorem regret_rates : RegretRates regretArray atTop := by
+  have hm : Tendsto (fun t : ℕ ↦ t + 3) atTop atTop := tendsto_add_atTop_nat 3
+  refine ⟨⟨(tendsto_pow_atTop (by decide : 4 ≠ 0)).comp hm,
+    (tendsto_pow_atTop (by decide : 2 ≠ 0)).comp hm⟩, ?_, ?_⟩
+  · intro t x _
+    have ha (i j) : 0 ≤ (regretArray.law t).units.mat i j := by
+      change 0 ≤ (1 : Matrix (Fin (regretArray.n t)) (Fin (regretArray.n t)) ℝ) i j
+      simp [Matrix.one_apply]; split <;> norm_num
+    constructor
+    · apply div_nonneg _ (sq_nonneg _)
+      exact sum_nonneg fun i _ ↦ sum_nonneg fun j _ ↦ by
+        split
+        · exact ha i j
+        · exact le_rfl
+    · refine div_le_div_of_nonneg_right ?_ (sq_nonneg _)
+      exact sum_le_sum fun i _ ↦ sum_le_sum fun j _ ↦ by
+        split
+        · exact le_rfl
+        · exact ha i j
+  let m (t : ℕ) : ℝ := ↑(t + 3)
+  have ht : Tendsto m atTop atTop := tendsto_natCast_atTop_atTop.comp hm
+  have h1 : Tendsto (fun t ↦ log (m t) ^ ((3 : ℝ) / 2) / m t) atTop (𝓝 0) := by
+    have hl := (isLittleO_log_rpow_rpow_atTop (3 / 2) zero_lt_one).tendsto_div_nhds_zero
+    refine (hl.comp ht).congr fun t ↦ ?_
+    simp only [Function.comp_apply, rpow_one]
+  have h2 := isLittleO_log_id_atTop.tendsto_div_nhds_zero.comp ht
+  have h3 := (((tendsto_pow_atTop (by decide : 3 ≠ 0)).comp ht).const_div_atTop 1).sqrt
+  have he := ((h1.const_mul ((4 : ℝ) ^ ((3 : ℝ) / 2))).add (h2.const_mul 4)).add h3
+  simp only [mul_zero, zero_add, sqrt_zero, Function.comp, id_eq] at he
+  apply he.congr'
+  filter_upwards [ht.eventually (eventually_ge_atTop 1)] with t ht'
+  have hp : 0 < m t := zero_lt_one.trans_le ht'
+  have hv : (regretArray.law t).V = 1 / (regretArray.n t : ℝ) :=
+    le_antisymm (Model.target_bounds _).2 (Model.target_bounds _).1
+  have hn : (regretArray.n t : ℝ) = m t ^ 4 := Nat.cast_pow _ _
+  have hd : (regretArray.d t : ℝ) = m t ^ 2 := Nat.cast_pow _ _
+  rw [Model.regretRate, hv, hn, hd, one_div (m t ^ 4), inv_inv, log_pow, Nat.cast_ofNat,
+    sqrt_sq hp.le, mul_rpow (by norm_num) (log_nonneg ht')]
+  rw [show m t ^ 2 * (m t ^ 4)⁻¹ = (m t ^ 2)⁻¹ by field_simp, sqrt_inv, sqrt_sq hp.le]
+  rw [show (regretArray.s t : ℝ) = 1 from Nat.cast_one, one_mul,
+    show m t / m t ^ 4 = 1 / m t ^ 3 by field_simp]
+  ring
+
+example {g : ℕ} (G : Grid g) :
+    IsBigOp (fun t ↦ (regretArray.law t).P) atTop
+      (fun t Y ↦ let M := regretArray.law t
+                 M.gridRisk G (M.selector G Y) - M.gridRisk G (M.riskOracle G))
+      (fun t ↦ (regretArray.law t).regretBound G) :=
+  (consistent_regret_minimization regret_rates G).2
+
+-- With independent columns and independent units the target is 1/n.
+-- A pilot of 2/n has a relative error of one at every sample size.
+-- The endpoint estimator still has vanishing relative error.
+example {η ε : ℝ} (hη : η ∈ Set.Ioc (0 : ℝ) 1) (hε : 0 < ε) :
+    Tendsto (fun t ↦ (array.law t).P.real
+      {Y | ε < |estimatedEndpoint η (2 / array.n t) Y / (array.law t).endpoint η - 1|})
+      atTop (𝓝 0) := by
+  let p := fun t (_ : Data (array.n t) (array.d t)) ↦ 2 / (array.n t : ℝ)
+  have he (t : ℕ) (Y : Data (array.n t) (array.d t)) : p t Y = 2 * (array.law t).V := by
+    rw [array_target, mul_one_div]
+  have hp : PilotRate array atTop (fun t ↦ (array.law t).P) p := by
+    refine ⟨fun _ ↦ measurable_const, ?_, 1, 2, zero_lt_one, by norm_num, ?_⟩
+    · intro t
+      filter_upwards with Y
+      rw [he t Y]
+      exact mul_pos (by norm_num) (array.law t).target_pos
+    · apply tendsto_const_nhds.congr
+      intro t
+      have hu := (array.law t).target_pos
+      simp only [he, one_mul, le_refl, and_true, show (array.law t).V ≤
+        2 * (array.law t).V by linarith, Set.ofPred_true, probReal_univ]
+  exact endpoint_estimation_consistency array_rates hη (D := fun _ ↦ id)
+    (fun t ↦ MeasurePreserving.id (array.law t).P) hp ε hε
 
 end IndependentExample

@@ -1,8 +1,48 @@
 import TMO.MinimaxOptimality
 
 open TMO Filter Real
+open scoped Topology
 
 universe u
+
+namespace CubicSample
+
+-- Let n = m³, d = m² and s = m. Both endpoint limits reduce to a
+-- constant multiple of log(m)/m², and the two branches of the minimum meet.
+theorem rates : MinimaxEndpointRates (fun m ↦ m ^ 3) (fun m ↦ m ^ 2) id atTop := by
+  have ht : Tendsto (fun m : ℕ ↦ (m : ℝ)) atTop atTop := tendsto_natCast_atTop_atTop
+  have hl : Tendsto (fun m : ℕ ↦ log m / (m : ℝ) ^ 2) atTop (𝓝 0) := by
+    have hd := (isLittleO_log_rpow_atTop (show (0 : ℝ) < 2 by norm_num)).tendsto_div_nhds_zero
+    refine (hd.comp ht).congr fun m ↦ ?_
+    simp only [Function.comp_apply, rpow_two]
+  refine ⟨⟨tendsto_pow_atTop (by decide), tendsto_pow_atTop (by decide), tendsto_id, ?_⟩, ?_, ?_⟩
+  · apply (ht.const_div_atTop 1).congr'
+    filter_upwards [eventually_gt_atTop 0] with m hm
+    simp only [id_eq, Nat.cast_pow, sqrt_sq (Nat.cast_nonneg m)]
+    field_simp
+  · have h := hl.const_mul 2
+    rw [mul_zero] at h
+    apply h.congr'
+    filter_upwards [eventually_gt_atTop 0] with m hm
+    simp only [id_eq, Nat.cast_pow]
+    rw [show (m : ℝ) ^ 3 / m = (m : ℝ) ^ 2 by field_simp, log_pow, Nat.cast_ofNat]
+    field_simp
+  · have h := hl.const_mul 3
+    rw [mul_zero] at h
+    apply h.congr
+    intro m
+    rw [Nat.cast_pow, Nat.cast_pow, log_pow, Nat.cast_ofNat, mul_div_assoc]
+
+example : ∃ k : ℝ, 0 < k ∧ ∀ᶠ m : ℕ in atTop,
+    k / log m ^ 2 ≤
+      (minimaxRisk (Bounds.common (1 / 2) (by norm_num)) (m ^ 3) (m ^ 2) m).toReal := by
+  obtain ⟨k, hk, h⟩ := (minimax_optimality.{0,0} (1 / 2) (by norm_num) (by norm_num)).1
+  refine ⟨k, hk, ?_⟩
+  filter_upwards [h rates.toMinimaxRates, eventually_gt_atTop 0] with m hle hm
+  simpa only [id_eq, Nat.cast_pow, sqrt_sq (Nat.cast_nonneg m),
+    div_self (by positivity : (m : ℝ) ≠ 0), min_self, mul_one, mul_one_div] using hle
+
+end CubicSample
 
 -- When d is at least s squared, part (i) compares the minimax
 -- risk with the sparse rate. This is the other branch of the minimum.

@@ -73,16 +73,20 @@
       "examples/TransferClasses.lean",
       "examples/TransferRepeated.lean",
       "examples/TransferTriple.lean",
-      "examples/ConsistentRegretMinimization.lean"
+      "examples/ConsistentRegretMinimization.lean",
+      "examples/Independent.lean"
     ]
   },
   {
     "number": "Theorem 5.2",
     "title": "Endpoint Estimation Consistency",
     "source": "thm: threshold choice",
-    "status": "open",
-    "file": null,
-    "theorem": null,
-    "examples": []
+    "status": "closed",
+    "file": "TMO/EndpointEstimationConsistency.lean",
+    "theorem": "endpoint_estimation_consistency",
+    "examples": [
+      "examples/Independent.lean",
+      "examples/EndpointEstimationConsistency.lean"
+    ]
   }
 ]

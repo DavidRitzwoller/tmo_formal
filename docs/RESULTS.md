@@ -169,6 +169,8 @@ The ELU transport argument applies the derivative inequalities to the logarithm 
 
 [MinimaxOptimality](../TMO/MinimaxOptimality.lean#L72) proves both parts of Theorem 4.2. The convention on comparison constants permits a common lower constant c in (0,1) and upper constant 1/c. The more general `minimax_optimality_bounds` allows separate lower and upper constants on either side of one. Only the minimax value is converted to a real number, using its finite upper bound of one. Part (ii) keeps the signed subtraction inside the supremum and uses the endpoint of each law separately. The [example](../examples/MinimaxOptimality.lean) treats the branch where d ≥ s² and gives an explicit uniform envelope at index one.
 
+The [cubic sample size example](../examples/MinimaxOptimality.lean) takes n = m³, d = m² and s = m. It verifies every dimension condition for both parts, then applies part (i) where the two branches of the minimum agree.
+
 ### Theorem 5.1
 
 [RegretGrid](../TMO/RegretGrid.lean) fixes a strictly increasing grid of at least two indices in (0,1]. The signed-tail assumption includes equality at each cutoff. [Selector](../TMO/Selector.lean) uses the true endpoints, the sample correlations and the Section 4 estimator with each possible primary outcome. Both the selector and the absolute bias optimizer choose the greatest index in a tie. The grid minimum of relative RMSE is attained. The [example](../examples/RegretGrid.lean) checks a tie on a two-point grid and verifies the signed-tail condition for nonnegative correlations.
@@ -214,3 +216,19 @@ The ELU transport argument applies the derivative inequalities to the logarithm 
 ELU P159–P161 subtract these corrections on all ordered tuples. The unrestricted sum vanishes by centering before taking expectations. The repeated-label completions cost at most five times the sample size per distinct pair. The large-load event is bounded by a cubic moment. The absolute row sums and the first three weighted moments give the bound by a constant times d V³, uniformly over thresholds. This implies the rate in the last display of `lem: fixed bank feasible oracle covariance inputs`.
 
 [TransferVariance](../TMO/TransferVariance.lean) adds the four cases with a common coefficient for every primary column and grid index. [Theorem 5.1](../TMO/ConsistentRegretMinimization.lean#L34) then uses the simultaneous calibration event. Both conclusions keep the exponent of the absolute-bias optimizer, including in the comparison to minimum risk. The [two-point example](../examples/ConsistentRegretMinimization.lean) expands the choice and the risk benchmark.
+
+The [independent array](../examples/Independent.lean) with n = m⁴, d = m² and s = 1 satisfies the signed and rate hypotheses of Theorem 5.1. The example derives the risk regret conclusion for any fixed admissible grid.
+
+### Theorem 5.2
+
+[EndpointScores](../TMO/EndpointScores.lean) uses all ordered entries from the simplified estimator. The population comparison uses the original unit covariance, population centering and population regression coefficients. For a null entry, rotate the column covariance and apply the weighted product Berry–Esseen bound and the Gaussian scale comparison (ELU P169). The variance divided by the auxiliary block scale is `Model.squaredRatio`. The bound is uniform in both the pair and the cutoff.
+
+[EndpointDistribution](../TMO/EndpointDistribution.lean) proves convergence of the mean and vanishing variance of the oracle empirical CDF. Each row has at most s off-diagonal exceptions and one diagonal. Two entries are independent when all four cross covariances vanish. ELU P165 counts the possible dependent pairs of pairs.
+
+[EndpointProjection](../TMO/EndpointProjection.lean) identifies the feasible scores with the projected population scores and verifies the assumptions of ELU P166–P168. The complement of the residual projection has squared Frobenius norm two. Wick expansion in the original coordinates gives the same two coefficients as the rotated calculation in `eq: threshold choice oracle matrix second moment`. The three-term projection expansion contributes the factor nine. The resulting bound on the average squared difference has order V/d + V².
+
+[EndpointTransfer](../TMO/EndpointTransfer.lean) divides by the reference variance and uses the stated logarithmic limit. The empirical CDF comparison (ELU P164) bounds score changes by an interval around the cutoff and a squared error term. Continuity of the Gaussian CDF gives the feasible limit. [EndpointQuartiles](../TMO/EndpointQuartiles.lean) uses lower inverses with weak cutoffs at both quartiles (ELU P163). The squared empirical interquartile range is divided by four times the squared upper standard normal quartile.
+
+[Theorem 5.2](../TMO/EndpointEstimationConsistency.lean#L63) uses the pilot condition with fixed positive comparison constants. The pilot can use the same data. A common probability space and a measure-preserving observation map also allow extra information. The [example](../examples/EndpointEstimationConsistency.lean) takes the identity observation map. The real logarithm and square root are total functions in Lean. The positive scale estimates and a pilot in the interval (0,1) occur with probability tending to one. ELU P162 and P170 give the logarithm ratio and product limit. Lemma 4.1(ii) supplies the comparison with the population endpoint itself.
+
+The [independent example](../examples/Independent.lean) also takes d = n and a pilot of 2/n. Its ratio to the target equals two at every sample size. The example proves endpoint consistency for every fixed positive index at most one.

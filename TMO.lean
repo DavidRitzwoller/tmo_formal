@@ -184,3 +184,9 @@ public import TMO.TransferTriple
 public import TMO.TransferFour
 public import TMO.TransferVariance
 public import TMO.ConsistentRegretMinimization
+public import TMO.EndpointScores
+public import TMO.EndpointDistribution
+public import TMO.EndpointProjection
+public import TMO.EndpointTransfer
+public import TMO.EndpointQuartiles
+public import TMO.EndpointEstimationConsistency
