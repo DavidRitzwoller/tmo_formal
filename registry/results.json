@@ -49,10 +49,14 @@
     "number": "Theorem 4.2",
     "title": "Minimax Optimality",
     "source": "thm: constrained minimax lower bound",
-    "status": "open",
-    "file": null,
-    "theorem": null,
-    "examples": []
+    "status": "closed",
+    "file": "TMO/MinimaxOptimality.lean",
+    "theorem": "minimax_optimality",
+    "examples": [
+      "examples/Minimax.lean",
+      "examples/MatchingLower.lean",
+      "examples/MinimaxOptimality.lean"
+    ]
   },
   {
     "number": "Theorem 5.1",

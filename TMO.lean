@@ -124,3 +124,9 @@ public import TMO.MatchingModel
 public import TMO.MatchingLower
 public import TMO.MinimaxRates
 public import TMO.MinimaxLower
+public import TMO.MinimaxEndpoint
+public import TMO.MinimaxScale
+public import TMO.MinimaxMiss
+public import TMO.MinimaxAggregation
+public import TMO.MinimaxEnvelope
+public import TMO.MinimaxOptimality
