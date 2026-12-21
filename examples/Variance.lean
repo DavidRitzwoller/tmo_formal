@@ -1,3 +1,4 @@
+import TMO.CenteredContribution
 import TMO.ConditionalMeanBound
 import TMO.PopulationSupport
 import TMO.VarianceReduction
@@ -53,3 +54,12 @@ example {b : Bounds} {n d s : ℕ} (M : Model b n d s) :
     unfold Model.meanRemainder
     split <;> simp [Model.rawRemainder, hc, he]
   simp [pairAverage_smul, hs, hr, he]
+
+-- At the zero threshold both selections are sure events, including for
+-- a singular covariance or repeated labels. The signed change also vanishes.
+example {b : Bounds} {n d s : ℕ} (M : Model b n d s) :
+    M.fixedContribution M.centeredCov 0 = 0 ∧ M.projectedContribution 0 = 0 := by
+  have hz (K : Matrix (Fin n) (Fin n) ℝ) (i j k l : Fin n) : M.Ψ K 0 i j k l = 0 := by
+    have := centeredArrayLaw_probability (Fin d) (pairBlock K i j k l)
+    simp [Model.Ψ, weightedGramCov, eventCov, weightedGramEvent, abs_nonneg]
+  simp [Model.fixedContribution, Model.projectedContribution, Model.selectionChange, hz]

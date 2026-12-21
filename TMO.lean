@@ -70,3 +70,8 @@ public import TMO.MeanSupportBound
 public import TMO.MeanNullComparison
 public import TMO.MeanNullBound
 public import TMO.ConditionalMeanBound
+public import TMO.SelectionCovariance
+public import TMO.ConditionalSelectionCovariance
+public import TMO.ConditionalVarianceExpansion
+public import TMO.CenteredSelectionComparison
+public import TMO.CenteredContribution
