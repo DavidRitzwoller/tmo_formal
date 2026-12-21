@@ -119,3 +119,4 @@ public import TMO.ConditionalVarianceBound
 public import TMO.VarianceNormalization
 public import TMO.StandardDeviationBound
 public import TMO.RiskApproximation
+public import TMO.MinimaxRisk

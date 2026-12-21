@@ -154,3 +154,7 @@ The ELU transport argument applies the derivative inequalities to the logarithm 
 [StandardDeviationBound](../TMO/StandardDeviationBound.lean#L70) proves `TMO.standard_deviation_bound` for a fixed positive index at most one. It uses the variance reduction, the three bounds and the nonempty ray from Lemma 4.1. The constant is chosen before the law array, growth filter and threshold.
 
 [RiskApproximation](../TMO/RiskApproximation.lean#L37) proves `TMO.risk_approximation` by applying the bias and standard deviation bounds to the finite bias-variance inequality. The approximation is the absolute signed Gaussian bias divided by the target. The left side takes the supremum of the absolute difference over the entire threshold ray. The [independent example](../examples/Independent.lean) evaluates both bounds for equal dimensions, an identity spatial matrix and index one. It reduces the relative absolute bias approximation to a single diagonal tail difference.
+
+### Theorem 4.2
+
+[MinimaxRisk](../TMO/MinimaxRisk.lean) gives the infimum over all measurable functions of the full observed array and the supremum over all admissible laws. ELU P98 uses the extended nonnegative integral, including estimators with infinite loss. The zero estimator bounds the minimax value by one. For the simplified estimator at a fixed threshold, square integrability identifies this definition with the relative risk in Theorem 4.1. The lower bounds remain open.
