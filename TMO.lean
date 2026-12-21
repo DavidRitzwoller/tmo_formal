@@ -130,3 +130,10 @@ public import TMO.MinimaxMiss
 public import TMO.MinimaxAggregation
 public import TMO.MinimaxEnvelope
 public import TMO.MinimaxOptimality
+public import TMO.RegretGrid
+public import TMO.RegretRates
+public import TMO.SignedBias
+public import TMO.Selector
+public import TMO.ResidualNonzero
+public import TMO.SampleSeparation
+public import TMO.GridBias
