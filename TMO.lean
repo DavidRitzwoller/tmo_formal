@@ -149,3 +149,8 @@ public import TMO.BankRateBounds
 public import TMO.AnchorSelection
 public import TMO.CrossingWidth
 public import TMO.AnchorCrossing
+public import TMO.AnchorCounts
+public import TMO.BankTrace
+public import TMO.AnchorCost
+public import TMO.AnchorEnergy
+public import TMO.BankApproximation
