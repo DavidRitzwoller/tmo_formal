@@ -54,8 +54,9 @@ theorem RegretRates.bankRegime (h : RegretRates A l) :
   rw [← (A.law t).inverse_log_exp, exp_le_exp, neg_le_neg_iff, le_div_iff₀ (by positivity)]
   linarith only [he]
 
-theorem RegretRates.threshold_small (h : RegretRates A l) (G : Grid g) :
-    ∀ᶠ t in l, ∀ k, (A.law t).thresholdAt G k ∈ Set.Icc (0 : ℝ) (1 / 4) := by
+theorem RegretRates.threshold_small_of_pos (h : RegretRates A l) (G : Grid g)
+    {a : ℝ} (ha : 0 < a) :
+    ∀ᶠ t in l, ∀ k, (A.law t).thresholdAt G k ∈ Set.Icc (0 : ℝ) a := by
   apply eventually_all.mpr
   intro k
   obtain ⟨hη,hη'⟩ := G.range k
@@ -64,11 +65,11 @@ theorem RegretRates.threshold_small (h : RegretRates A l) (G : Grid g) :
   rw [mul_zero] at hm
   filter_upwards [h.bankRegime, h.toGrowth.endpointScale_pos hη,
     he.eventually (gt_mem_nhds (by norm_num : (1 : ℝ) < 2)),
-    hm.eventually (gt_mem_nhds (by norm_num : (0 : ℝ) < (1/4:ℝ) ^ 2))]
+    hm.eventually (gt_mem_nhds (by positivity : (0 : ℝ) < a ^ 2))]
     with t hb hp hh hm'
   let M := A.law t
   have h0 := (M.thresholdAt_mem hb.dimension G k).1
-  refine ⟨h0, le_of_sq_le_sq ?_ (by norm_num)⟩
+  refine ⟨h0, le_of_sq_le_sq ?_ ha.le⟩
   have hi : M.thresholdAt G k ≤ 2 * M.endpointScale (G.η k) := ((div_lt_iff₀ hp).mp hh).le
   have hl := zero_le_one.trans hb.log
   have hv := M.v₀_pos hb.outcomes
@@ -79,5 +80,9 @@ theorem RegretRates.threshold_small (h : RegretRates A l) (G : Grid g) :
       have hu := (M.v₀_bounds hb.outcomes).2
       gcongr
     _ = _ := by change _ = 8 * b.C ^ 2 * (log M.V⁻¹ / A.d t); ring
+
+theorem RegretRates.threshold_small (h : RegretRates A l) (G : Grid g) :
+    ∀ᶠ t in l, ∀ k, (A.law t).thresholdAt G k ∈ Set.Icc (0 : ℝ) (1 / 4) :=
+  h.threshold_small_of_pos G (by norm_num)
 
 end TMO

@@ -169,3 +169,9 @@ public import TMO.ScaleProbability
 public import TMO.BankBounds
 public import TMO.TransferExpansion
 public import TMO.TransferClasses
+public import TMO.TransferLoad
+public import TMO.TransferBlock
+public import TMO.TransferRegime
+public import TMO.TransferCrossing
+public import TMO.TransferCoefficient
+public import TMO.TransferRepeated
