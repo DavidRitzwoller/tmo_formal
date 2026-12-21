@@ -157,3 +157,7 @@ public import TMO.BankApproximation
 public import TMO.BankMoments
 public import TMO.BankContrast
 public import TMO.ContrastProbability
+public import TMO.OutcomeOrder
+public import TMO.TransferMean
+public import TMO.CoupledScreen
+public import TMO.BankLevels
