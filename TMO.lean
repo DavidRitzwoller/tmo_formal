@@ -38,3 +38,8 @@ public import TMO.OracleComparison
 public import TMO.OracleApproximation
 public import TMO.ProjectionMoments
 public import TMO.WeightedProjection
+public import TMO.ScreeningLaw
+public import TMO.FeasibleDecomposition
+public import TMO.ScaleRemainder
+public import TMO.ConditionalSelection
+public import TMO.ScaleCancellation

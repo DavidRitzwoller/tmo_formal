@@ -1,3 +1,5 @@
+import TMO.FeasibleDecomposition
+import Mathlib.Tactic.Abel
 import TMO.BiasReduction
 
 open TMO MeasureTheory ProbabilityTheory
@@ -15,3 +17,16 @@ example {b : Bounds} {n d s : ℕ} (M : Model b n d s) :
   · simp [Model.bias, estimate_zero]
   · simp [Model.B, Model.Q, ht, Model.V, Finset.sum_neg_distrib, neg_div]
   · simp [Model.correction, Model.S, Set.indicator, abs_nonneg]
+
+-- At zero even a singular block is retained with probability one.
+example {b : Bounds} {n d s : ℕ} (M : Model b n d s) (i k : Fin n)
+    (Y : Data n d) : M.ΔH i k 0 Y = 0 := by
+  simp [Model.ΔH, Model.H, ELU.gaussianGramTail, abs_nonneg]
+
+-- The expansion into three terms is exact for every threshold.
+example {b : Bounds} {n d s : ℕ} (M : Model b n d s) (δ : ℝ) :
+    M.bias δ - M.B δ =
+      M.centeringError δ + M.tailError δ +
+        (M.β δ * M.nullScale + M.sparseEffect δ + M.nullEffect δ) := by
+  rw [← M.feasible_decomposition, ← M.bias_decomposition]
+  abel
