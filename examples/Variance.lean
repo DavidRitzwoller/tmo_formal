@@ -1,3 +1,4 @@
+import TMO.ConditionalMeanBound
 import TMO.PopulationSupport
 import TMO.VarianceReduction
 import Mathlib.Algebra.BigOperators.Ring.Finset
@@ -34,3 +35,21 @@ example {b : Bounds} {n d s : ℕ} (M : Model b n d s) (i k : Fin n)
   rw [Model.populationDependence, eventCov, sub_eq_zero, M.population_H, M.population_H,
     M.units.diagonal, M.units.diagonal, ← sq] at he
   exact he
+
+-- For any admissible spatial matrix at zero
+-- threshold all three conditional mean contributions vanish individually.
+example {b : Bounds} {n d s : ℕ} (M : Model b n d s) :
+    M.β 0 • pairAverage M.meanScale = 0 ∧
+    pairAverage (M.meanSupport 0) = 0 ∧ pairAverage (M.meanRemainder 0) = 0 := by
+  have he : M.β 0 = 0 := by simp [Model.β, Model.H, gaussianGramTail, abs_nonneg]
+  have hc (i j : Fin n) (Y : Data n d) : M.populationChange i j 0 Y = 0 := by
+    simp [Model.populationChange, Model.feasibleH, Model.H, gaussianGramTail, abs_nonneg]
+  have hs (i j : Fin n) : M.meanSupport 0 i j = 0 := by
+    funext Y
+    unfold Model.meanSupport
+    split <;> simp [hc]
+  have hr (i j : Fin n) : M.meanRemainder 0 i j = 0 := by
+    funext Y
+    unfold Model.meanRemainder
+    split <;> simp [Model.rawRemainder, hc, he]
+  simp [pairAverage_smul, hs, hr, he]

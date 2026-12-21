@@ -60,3 +60,13 @@ public import TMO.PopulationScreening
 public import TMO.VarianceReduction
 public import TMO.PopulationVariance
 public import TMO.PopulationSupport
+public import TMO.ConditionalProducts
+public import TMO.ConditionalMeanMoments
+public import TMO.ConditionalMeanTerms
+public import TMO.MeanScaleExpansion
+public import TMO.MeanScaleCancellation
+public import TMO.MeanSupportComparison
+public import TMO.MeanSupportBound
+public import TMO.MeanNullComparison
+public import TMO.MeanNullBound
+public import TMO.ConditionalMeanBound
