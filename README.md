@@ -1,8 +1,12 @@
-# TMO
+# Thresholding Multiple Outcomes (TMO)
 
-Lean formalization of the main results of *Using Multiple Outcomes to Adjust Standard Errors for Spatial Correlation*.
+This repository contains Lean 4 proofs of the three lemmas and four theorems in Sections 4 and 5 of [*Using Multiple Outcomes to Adjust Standard Errors for Spatial Correlation*](https://arxiv.org/abs/2504.13295) by Stefano DellaVigna, Guido Imbens, Woojin Kim, and David M. Ritzwoller.
+
+The paper studies how to estimate standard errors when observations are correlated across locations. The proofs cover the simplified estimator in Section 4, where the goal is to estimate the variance of a sample mean. TMO uses other outcomes observed at the same locations to decide which pairs contribute to the variance estimate.
 
 ## Proofs
+
+To follow a result from the paper, find its number below. The first link opens the statement and proof in Lean. The proof guide explains the assumptions and walks through the argument.
 
 | Lean proof | Proof guide | Status |
 |---|---|---|
@@ -14,6 +18,6 @@ Lean formalization of the main results of *Using Multiple Outcomes to Adjust Sta
 | [Theorem 5.1](TMO/ConsistentRegretMinimization.lean#L34) | [Consistent Regret Minimization](docs/proofs/ConsistentRegretMinimization.md) | Proved |
 | [Theorem 5.2](TMO/EndpointEstimationConsistency.lean#L63) | [Endpoint Estimation Consistency](docs/proofs/EndpointEstimationConsistency.md) | Proved |
 
-[Model](docs/MODEL.md) · [Results](docs/RESULTS.md) · [Source guide](TMO/README.md) · [Dependencies](docs/DEPENDENCIES.md) · [Verification](docs/VERIFICATION.md) · [Registry](registry/results.json) · [Import changes](docs/MIGRATION.md)
+The [model guide](docs/MODEL.md) explains the data, the estimator, and the notation. For a worked example, see how the [independent Gaussian model](examples/Independent.lean) satisfies the assumptions as the number of locations and the number of outcomes grow.
 
-The seven main files in [TMO](TMO) preserve the public theorem names. Start with one of the proof guides for assumptions and intermediate arguments. The [shared modules](TMO/Shared) contain the Gaussian representations, projections and covariance bounds used across the paper. The [independent Gaussian example](examples/Independent.lean) illustrates the joint limits with concrete arrays.
+[Results](docs/RESULTS.md) · [Source guide](TMO/README.md) · [Proof dependencies](docs/DEPENDENCIES.md) · [Verification](docs/VERIFICATION.md) · [Registry](registry/results.json)
