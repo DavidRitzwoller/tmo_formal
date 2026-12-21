@@ -58,3 +58,5 @@ public import TMO.BiasApproximation
 public import TMO.PopulationOracle
 public import TMO.PopulationScreening
 public import TMO.VarianceReduction
+public import TMO.PopulationVariance
+public import TMO.PopulationSupport

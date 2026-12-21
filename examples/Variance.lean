@@ -1,3 +1,4 @@
+import TMO.PopulationSupport
 import TMO.VarianceReduction
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Tactic.Linarith
@@ -23,3 +24,13 @@ example {b : Bounds} {n d s : ℕ} (M : Model b n d s) :
   · rw [he]
     simp only [estimate_zero, vz]
   · rw [Model.populationMean, Model.feasibleMean, he, sub_self, lpNorm_zero]
+
+-- Two rows with zero spatial correlation have independent population
+-- screening energies, even though the primary products use the sample mean.
+example {b : Bounds} {n d s : ℕ} (M : Model b n d s) (i k : Fin n)
+    (hik : M.units.mat i k = 0) (δ : ℝ) :
+    M.populationJoint δ i i k k = M.H δ 1 1 ^ 2 := by
+  have he := M.population_cov_zero δ i i k k hik hik hik hik
+  rw [Model.populationDependence, eventCov, sub_eq_zero, M.population_H, M.population_H,
+    M.units.diagonal, M.units.diagonal, ← sq] at he
+  exact he
