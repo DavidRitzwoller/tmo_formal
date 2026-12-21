@@ -154,3 +154,6 @@ public import TMO.BankTrace
 public import TMO.AnchorCost
 public import TMO.AnchorEnergy
 public import TMO.BankApproximation
+public import TMO.BankMoments
+public import TMO.BankContrast
+public import TMO.ContrastProbability
