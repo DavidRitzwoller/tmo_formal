@@ -13,8 +13,9 @@ class ProofIndexTests(unittest.TestCase):
         directory = tempfile.TemporaryDirectory()
         self.addCleanup(directory.cleanup)
         self.root = Path(directory.name)
-        for file in ["README.md", "registry/results.json", "lake-manifest.json",
-                     "lakefile.toml", "lean-toolchain", "TMO.lean", "scripts/Audit.lean"]:
+        for file in ["README.md", "AGENTS.md", "registry/results.json", "lake-manifest.json",
+                     "lakefile.toml", "lean-toolchain", "TMO.lean", "scripts/Audit.lean",
+                     "scripts/replay.py", ".github/workflows/ci.yml"]:
             (self.root / file).parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(check.ROOT / file, self.root / file)
         for directory in ["TMO", "docs", "examples"]:

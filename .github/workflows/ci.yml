@@ -27,6 +27,11 @@ jobs:
     env:
       LEAN_NUM_THREADS: 1
     steps:
+      - name: Make room for Mathlib and Lean build products
+        if: runner.environment == 'github-hosted'
+        run: |
+          sudo rm -rf -- /usr/local/lib/android /usr/share/dotnet
+          df -h "$GITHUB_WORKSPACE"
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
