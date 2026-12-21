@@ -145,3 +145,7 @@ public import TMO.AnchorIndependence
 public import TMO.AnchorMoments
 public import TMO.BankBlocks
 public import TMO.BankRegime
+public import TMO.BankRateBounds
+public import TMO.AnchorSelection
+public import TMO.CrossingWidth
+public import TMO.AnchorCrossing
