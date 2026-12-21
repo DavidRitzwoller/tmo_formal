@@ -1,3 +1,4 @@
+import TMO.BiasApproximation
 import TMO.WeightedProjection
 import TMO.Reparametrization
 import TMO.OracleApproximation
@@ -181,5 +182,29 @@ example (n d : ℕ) (hn : 3 ≤ n) (i k : Fin n) {m : ℕ} (hm : 0 < m) :
   refine (M.projection_moments i k hm).2.trans_eq ?_
   rw [hv]
   simp [Bounds.momentConstant, bounds, div_eq_mul_inv]
+
+-- With one auxiliary per unit and index one, the uniform bias error
+-- is bounded by a constant times log(n)/n + 2/sqrt(n).
+theorem array_bias_rate (t : ℕ) :
+    (array.law t).biasRate 1 = log (array.n t : ℝ) / array.n t + 2 / √(array.n t) := by
+  have hn : (0 : ℝ) < array.n t := (array.law t).n_pos
+  rw [Model.biasRate, array_target, one_add_one_eq_two, rpow_two, one_div, inv_inv]
+  change (array.n t : ℝ) * _ * _ + 1 / √(array.n t) +
+    ((1 : ℕ) : ℝ) * √(array.n t) / array.n t = _
+  have ht : √(array.n t) / array.n t = 1 / √(array.n t) := by
+    field_simp
+    rw [sq_sqrt hn.le]
+  rw [Nat.cast_one, one_mul, ht]
+  field_simp
+  ring
+
+example : ∃ K : ℝ, 0 ≤ K ∧ ∀ᶠ t in atTop,
+    sSup ((fun δ ↦ |((array.law t).bias δ - (array.law t).B δ) / (array.law t).V|) ''
+      (array.law t).thresholds 1) ≤
+        K * (log (array.n t : ℝ) / array.n t + 2 / √(array.n t)) := by
+  obtain ⟨K,hK,he⟩ := bias_approximation.{0} bounds 1 zero_le_one le_rfl
+  refine ⟨K,hK,?_⟩
+  filter_upwards [he array_bias_rates] with t ht
+  rwa [← array_bias_rate]
 
 end IndependentExample

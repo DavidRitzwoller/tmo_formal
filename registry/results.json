@@ -14,10 +14,13 @@
     "number": "Lemma 4.2",
     "title": "Bias Approximation",
     "source": "lem: bias decomposition",
-    "status": "open",
-    "file": null,
-    "theorem": null,
-    "examples": []
+    "status": "closed",
+    "file": "TMO/BiasApproximation.lean",
+    "theorem": "bias_approximation",
+    "examples": [
+      "examples/Independent.lean",
+      "examples/Bias.lean"
+    ]
   },
   {
     "number": "Lemma 4.3",

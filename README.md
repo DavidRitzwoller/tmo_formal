@@ -7,7 +7,7 @@ Lean formalization of the main results of *Using Multiple Outcomes to Adjust Sta
 | Result | Statement | Status |
 |---|---|---|
 | [Lemma 4.1](TMO/Reparametrization.lean#L38) | Reparametrization | Proved |
-| Lemma 4.2 | Bias Approximation | Open |
+| [Lemma 4.2](TMO/BiasApproximation.lean#L42) | Bias Approximation | Proved |
 | Lemma 4.3 | Standard Deviation Bound | Open |
 | Theorem 4.1 | Risk Approximation | Open |
 | Theorem 4.2 | Minimax Optimality | Open |

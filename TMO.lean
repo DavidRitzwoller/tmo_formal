@@ -47,3 +47,14 @@ public import TMO.ScreeningPerturbation
 public import TMO.WeakSelection
 public import TMO.NullScreening
 public import TMO.NullOutside
+public import TMO.CorrectionRegime
+public import TMO.StrongSelection
+public import TMO.SparseSelection
+public import TMO.RareReference
+public import TMO.NullMoments
+public import TMO.NullAggregate
+public import TMO.FeasibleCorrection
+public import TMO.BiasApproximation
+public import TMO.PopulationOracle
+public import TMO.PopulationScreening
+public import TMO.VarianceReduction
