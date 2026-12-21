@@ -79,3 +79,6 @@ public import TMO.ClippedCovariance
 public import TMO.BlockPerturbationMoments
 public import TMO.CovarianceClasses
 public import TMO.ClippingBound
+public import TMO.PairSymmetries
+public import TMO.BlockMarginalBound
+public import TMO.EqualPairContribution

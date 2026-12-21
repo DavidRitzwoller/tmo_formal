@@ -1,3 +1,5 @@
+import TMO.EqualPairContribution
+import Mathlib.Tactic.Ring
 import TMO.ClippingBound
 import TMO.CenteredContribution
 import TMO.ConditionalMeanBound
@@ -74,3 +76,12 @@ example {b : Bounds} {n d s : ℕ} (M : Model b n d s) (δ : ℝ) (Y : Data n d)
   intro a
   have he (u : pairRows i i i i) : u.val = i := by simpa [pairRows] using u.property
   simpa only [Model.blockEntry, he] using h
+
+-- Reversing the two labels leaves the same indicator, so the covariance
+-- is exactly a Bernoulli variance even at a spatial null.
+example {b : Bounds} {n d s : ℕ} (M : Model b n d s) (i k : Fin n)
+    (hik : M.units.mat i k = 0) (δ : ℝ) :
+    M.Ψ M.units.mat δ i k k i = M.H δ 1 0 * (1 - M.H δ 1 0) := by
+  rw [M.Ψ_right, M.population_Ψ, Model.populationDependence, eventCov,
+    Set.inter_self, M.population_H, hik]
+  ring
