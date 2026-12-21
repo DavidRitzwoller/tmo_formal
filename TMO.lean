@@ -36,3 +36,5 @@ public import TMO.OracleScales
 public import TMO.OracleParameters
 public import TMO.OracleComparison
 public import TMO.OracleApproximation
+public import TMO.ProjectionMoments
+public import TMO.WeightedProjection

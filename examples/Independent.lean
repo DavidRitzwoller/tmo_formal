@@ -1,3 +1,4 @@
+import TMO.WeightedProjection
 import TMO.Reparametrization
 import TMO.OracleApproximation
 import ELU.Probability.GaussianProduct
@@ -169,5 +170,16 @@ example : ∃ K : ℝ, 0 ≤ K ∧ ∀ᶠ t in atTop, ∀ (i k : Fin (array.n t)
     rw [sq_sqrt hn.le]
   rw [he]
   ring
+
+-- For the identity factors the projection bound simplifies at every
+-- positive integer order and needs no large-sample restriction.
+example (n d : ℕ) (hn : 3 ≤ n) (i k : Fin n) {m : ℕ} (hm : 0 < m) :
+    let M := independent n d hn
+    lpNorm (M.entryChange i k) (2 * m) M.P ≤ 24 * m / (n : ℝ) := by
+  let M := independent n d hn
+  have hv : M.V = 1 / (n : ℝ) := le_antisymm M.target_bounds.2 M.target_bounds.1
+  refine (M.projection_moments i k hm).2.trans_eq ?_
+  rw [hv]
+  simp [Bounds.momentConstant, bounds, div_eq_mul_inv]
 
 end IndependentExample
