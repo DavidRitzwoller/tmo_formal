@@ -1,0 +1,25 @@
+name = "TMO"
+version = "0.0.1"
+keywords = ["math"]
+defaultTargets = ["TMO"]
+
+[leanOptions]
+pp.unicode.fun = true # pretty-prints `fun a ↦ b`
+relaxedAutoImplicit = false
+autoImplicit = false
+weak.linter.mathlibStandardSet = true
+linter.style.header.license = "No license is granted for this project."
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "b19a33db3379b26e9dd8e640ee93c4f0548fca0a"
+
+[[lean_lib]]
+name = "TMO"
+
+[[require]]
+name = "ELU"
+git = "git@github.com:DavidRitzwoller/EconometricsLeanUtilities.git"
+rev = "0703e8007fc4b5f3997ac484c9e401877b20495c"
