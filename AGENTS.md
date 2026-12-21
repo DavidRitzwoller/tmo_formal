@@ -1,6 +1,6 @@
 # TMO development
 
-Use the existing `codex/tmo` branch. Inspect the working tree and local and remote branches before editing. Preserve unrelated work. Never commit or push to main. New branches, merges, tags, releases, dependency upgrades, access changes and external messages require explicit owner instruction. Use `python3 scripts/install_hooks.py` in a fresh development checkout. Preserve custom hooks.
+Inspect the working tree and local and remote branches before editing. Reuse the designated development branch while it is active. Preserve unrelated work. Never commit or push to main. New branches, merges, tags, releases, dependency upgrades, access changes and external messages require explicit owner instruction. Use `python3 scripts/install_hooks.py` in a fresh development checkout. Preserve custom hooks.
 
 The source is *Using Multiple Outcomes to Adjust Standard Errors for Spatial Correlation*, Sections 4 and 5. Follow the seven statements, using the simplified mean estimator including diagonal screening. Keep the manuscript, references in PDF, private paths and work logs outside Git. Read the result and verification guides in docs. Record exact assumptions and distinguish open mathematical inputs from proved conclusions. Pause for owner review of material discrepancies affecting the seven statements or their proofs.
 
