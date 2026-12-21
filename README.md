@@ -11,7 +11,7 @@ Lean formalization of the main results of *Using Multiple Outcomes to Adjust Sta
 | [Lemma 4.3](TMO/StandardDeviationBound.lean#L70) | Standard Deviation Bound | Proved |
 | [Theorem 4.1](TMO/RiskApproximation.lean#L37) | Risk Approximation | Proved |
 | [Theorem 4.2](TMO/MinimaxOptimality.lean#L72) | Minimax Optimality | Proved |
-| Theorem 5.1 | Consistent Regret Minimization | Open |
+| [Theorem 5.1](TMO/ConsistentRegretMinimization.lean#L34) | Consistent Regret Minimization | Proved |
 | Theorem 5.2 | Endpoint Estimation Consistency | Open |
 
 [Result guide](docs/RESULTS.md) · [Verification](docs/VERIFICATION.md) · [Registry](registry/results.json)

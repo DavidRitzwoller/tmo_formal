@@ -181,3 +181,6 @@ public import TMO.TransferTripleSum
 public import TMO.TransferThreshold
 public import TMO.TransferTripleCost
 public import TMO.TransferTriple
+public import TMO.TransferFour
+public import TMO.TransferVariance
+public import TMO.ConsistentRegretMinimization

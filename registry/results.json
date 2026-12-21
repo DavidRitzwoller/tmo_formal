@@ -62,10 +62,19 @@
     "number": "Theorem 5.1",
     "title": "Consistent Regret Minimization",
     "source": "thm: relative bias regret",
-    "status": "open",
-    "file": null,
-    "theorem": null,
-    "examples": []
+    "status": "closed",
+    "file": "TMO/ConsistentRegretMinimization.lean",
+    "theorem": "consistent_regret_minimization",
+    "examples": [
+      "examples/RegretGrid.lean",
+      "examples/BankOracle.lean",
+      "examples/BankBlocks.lean",
+      "examples/BankContrast.lean",
+      "examples/TransferClasses.lean",
+      "examples/TransferRepeated.lean",
+      "examples/TransferTriple.lean",
+      "examples/ConsistentRegretMinimization.lean"
+    ]
   },
   {
     "number": "Theorem 5.2",
