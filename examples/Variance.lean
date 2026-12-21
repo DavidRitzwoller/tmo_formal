@@ -1,3 +1,4 @@
+import TMO.NullCrossRate
 import TMO.SupportedCrossRate
 import TMO.FourRowMoments
 import TMO.RepeatedContribution
@@ -134,3 +135,27 @@ example {b : Bounds} {n d : ℕ} (M : Model b n d 1) (h : VarianceRegime M) (δ 
     |M.classThree δ| / M.V ^ 2 ≤ 36 * b.supportCross * (Real.sqrt d / n) := by
   rw [div_le_iff₀ (sq_pos_of_pos M.target_pos)]
   exact (M.classThree_bound h δ).trans_eq (by rw [Nat.cast_one]; ring)
+
+-- If a centered cross entry vanishes, the change of the margins
+-- at that entry has zero remainder even after clipping.
+example {b : Bounds} {n d s : ℕ} (M : Model b n d s) (h : VarianceRegime M)
+    {i j k l : Fin n} (hd : disjointZeros (fun i j ↦ M.units.mat i j) i j k l)
+    {η δ : ℝ} (h1 : η ≤ 1) (hδ : δ ∈ M.thresholds η) (Y : Data n d)
+    (p : CrossPosition) (hz : pairCross M.centeredCov i j k l p.1 p.2 = 0) :
+    M.marginError δ i j k l Y p = 0 := by
+  have ht := M.marginError_le h hd h1 hδ Y p
+  simp only [hz, zero_pow (by decide : 2 ≠ 0), mul_zero, zero_mul] at ht
+  exact abs_nonpos_iff.mp ht
+
+-- At equal dimensions with sparsity one the restricted correction
+-- is smaller than the squared target by a square root factor.
+example {b : Bounds} {n : ℕ} (M : Model b n n 1) (h : VarianceRegime M) (δ : ℝ) :
+    |quadPart (disjointZeros (fun i j ↦ M.units.mat i j)) (M.fourEffect δ)| / M.V ^ 2 ≤
+      36 * b.restrictedLinear / Real.sqrt n := by
+  rw [div_le_iff₀ (sq_pos_of_pos M.target_pos)]
+  have hn := M.n_pos
+  have hs := Real.sqrt_pos.mpr hn
+  refine (M.restricted_fourEffect h δ).trans_eq ?_
+  rw [Nat.cast_one, one_mul]
+  field_simp
+  rw [Real.sq_sqrt hn.le]
