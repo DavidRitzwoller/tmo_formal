@@ -13,3 +13,5 @@ This repository contains Lean 4 proofs of the three lemmas and four theorems in 
 | [Theorem 5.2](TMO/EndpointEstimationConsistency.lean#L63) | [Endpoint Estimation Consistency](docs/proofs/EndpointEstimationConsistency.md) |
 
 [Model](docs/MODEL.md) · [Results](docs/RESULTS.md) · [Source guide](TMO/README.md) · [Proof dependencies](docs/DEPENDENCIES.md) · [Verification](docs/VERIFICATION.md) · [Registry](registry/results.json)
+
+[Citation](CITATION.cff) · [Apache 2.0 license for the code and documentation](LICENSE)

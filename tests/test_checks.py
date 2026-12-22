@@ -15,7 +15,7 @@ class ProofIndexTests(unittest.TestCase):
         self.root = Path(directory.name)
         for file in ["README.md", "AGENTS.md", "registry/results.json", "lake-manifest.json",
                      "lakefile.toml", "lean-toolchain", "TMO.lean", "scripts/Audit.lean",
-                     "scripts/replay.py", ".github/workflows/ci.yml"]:
+                     "scripts/replay.py", ".github/workflows/ci.yml", "CITATION.cff", "LICENSE"]:
             (self.root / file).parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(check.ROOT / file, self.root / file)
         for directory in ["TMO", "docs", "examples"]:

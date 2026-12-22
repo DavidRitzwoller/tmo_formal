@@ -1,6 +1,6 @@
 /-
 Copyright (c) 2026 David Ritzwoller. All rights reserved.
-No license is granted for this project.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David Ritzwoller
 -/
 module
