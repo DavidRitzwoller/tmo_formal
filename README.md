@@ -2,6 +2,8 @@
 
 This repository contains Lean 4 proofs of the three lemmas and four theorems in Sections 4 and 5 of [*Using Multiple Outcomes to Adjust Standard Errors for Spatial Correlation*](https://arxiv.org/abs/2504.13295) by Stefano DellaVigna, Guido Imbens, Woojin Kim, and David M. Ritzwoller.
 
+The proofs build on [Mathlib](https://github.com/leanprover-community/mathlib4), Lean’s general-purpose mathematics library, and [Econometrics Lean Utilities (ELU)](https://github.com/DavidRitzwoller/EconometricsLeanUtilities), a Lean 4 library that collects formal proofs of general results in probability, statistics, and econometrics for reuse across research projects. The proof guides below link to the relevant results in ELU.
+
 | Lean proof | Proof guide |
 |---|---|
 | [Lemma 4.1](TMO/Reparametrization.lean#L38) | [Reparametrization](docs/proofs/Reparametrization.md) |
