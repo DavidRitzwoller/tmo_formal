@@ -12,7 +12,7 @@ import tomllib
 
 ROOT = Path(__file__).resolve().parents[1]
 PINS = {
-    "ELU": "0703e8007fc4b5f3997ac484c9e401877b20495c",
+    "ELU": "63309b8c9b7b944137a11bae3ac6cb81d1d1d677",
     "mathlib": "b19a33db3379b26e9dd8e640ee93c4f0548fca0a",
 }
 
@@ -42,7 +42,7 @@ def run(*args: str, cwd: Path = None, env_updates: dict = None,
 def check_pins(root):
     config = tomllib.loads((root / "lakefile.toml").read_text())
     manifest = json.loads((root / "lake-manifest.json").read_text())
-    if config["name"] != "TMO" or config["version"] != "0.0.1":
+    if config["name"] != "TMO" or config["version"] != "0.0.2":
         raise ValueError("Unexpected library name or version")
     if (root / "lean-toolchain").read_text().strip() != "leanprover/lean4:v4.37.0":
         raise ValueError("Unexpected Lean toolchain")

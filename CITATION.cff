@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use these proofs, please cite the paper."
+title: "Thresholding Multiple Outcomes (TMO)"
+type: software
+authors:
+  - family-names: Ritzwoller
+    given-names: David M.
+version: "0.0.2"
+license: Apache-2.0
+repository-code: "https://github.com/DavidRitzwoller/tmo_formal"
+preferred-citation:
+  type: article
+  title: "Using Multiple Outcomes to Adjust Standard Errors for Spatial Correlation"
+  authors:
+    - family-names: DellaVigna
+      given-names: Stefano
+    - family-names: Imbens
+      given-names: Guido
+    - family-names: Kim
+      given-names: Woojin
+    - family-names: Ritzwoller
+      given-names: David M.
+  journal: arXiv
+  year: 2025
+  doi: "10.48550/arXiv.2504.13295"
+  url: "https://arxiv.org/abs/2504.13295"

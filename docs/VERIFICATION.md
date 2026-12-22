@@ -1,6 +1,6 @@
 # Verification
 
-Local builds use Python 3.11 or newer, Lean 4.37.0 and SSH access to ELU. The [Lake configuration](../lakefile.toml) and [manifest](../lake-manifest.json) pin the dependencies.
+Local builds use Python 3.11 or newer and Lean 4.37.0. Lake fetches ELU over HTTPS. The [Lake configuration](../lakefile.toml) and [manifest](../lake-manifest.json) pin the dependencies.
 
 | Task | Command |
 |---|---|
@@ -16,7 +16,7 @@ Use focused checks during development. When changing the ELU pin, inspect the ma
 
 ## Pull requests and releases
 
-[CI](../.github/workflows/ci.yml) runs integration on the current PR merge candidate and again on each push to `main`. Require `verify` before merging. Private ELU access requires the read-only Actions secret `ELU_READ_KEY` on a trusted branch. Public ELU access needs no key.
+[CI](../.github/workflows/ci.yml) runs integration on the current PR merge candidate and again on each push to `main`. Require `verify` before merging.
 
 Integration checks the registry, builds TMO and all examples, verifies the installed ELU commit and runs the [compiled audit](../scripts/Audit.lean) and [kernel replay](../scripts/replay.py). All seven results must be closed. The audit checks defining modules and permits only `propext`, `Classical.choice` and `Quot.sound` transitively. Replay covers TMO relative to its imports. Retain separate evidence for ELU, manuscript correspondence and human review.
 

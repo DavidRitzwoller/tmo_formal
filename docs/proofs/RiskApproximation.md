@@ -12,6 +12,6 @@ $$
 \lesssim \mathcal V_{n,d}(s,\eta).
 $$
 
-The [bias–variance inequality](../../TMO/Model/Risk.lean) ([ELU P15](https://github.com/DavidRitzwoller/EconometricsLeanUtilities/blob/0703e8007fc4b5f3997ac484c9e401877b20495c/docs/results/P15-root-mean-square.md)) bounds the error at each threshold by the sum of the relative bias error in [Lemma 4.2](BiasApproximation.md) and the relative standard deviation in [Lemma 4.3](StandardDeviationBound.md). Both bounds are uniform on the nonempty ray from [Lemma 4.1(i)](Reparametrization.md).
+The [bias–variance inequality](../../TMO/Model/Risk.lean) ([ELU P15](https://github.com/DavidRitzwoller/EconometricsLeanUtilities/blob/63309b8c9b7b944137a11bae3ac6cb81d1d1d677/docs/results/P15-root-mean-square.md)) bounds the error at each threshold by the sum of the relative bias error in [Lemma 4.2](BiasApproximation.md) and the relative standard deviation in [Lemma 4.3](StandardDeviationBound.md). Both bounds are uniform on the nonempty ray from [Lemma 4.1(i)](Reparametrization.md).
 
 **Example** [Independent observations](../../examples/Independent.lean)

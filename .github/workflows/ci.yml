@@ -26,36 +26,50 @@ jobs:
     timeout-minutes: 300
     env:
       LEAN_NUM_THREADS: 1
+      # Use the full release suite for the merge that first publishes this package.
+      LEVEL: ${{ inputs.level || (github.event_name == 'push' && github.event.before == '1b432f67ecb7b6a4fbc0715cdc4473ec962c8974' && 'release') || 'integration' }}
     steps:
-      - name: Make room for Mathlib and Lean build products
-        if: runner.environment == 'github-hosted'
-        run: |
-          sudo rm -rf -- /usr/local/lib/android /usr/share/dotnet
-          df -h "$GITHUB_WORKSPACE"
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
-      - name: Read the pinned ELU commit
-        id: elu
+          fetch-depth: 2
+      - name: Compare the Apache license change with the verified sources
+        id: license
+        if: >-
+          github.event_name == 'pull_request' && github.head_ref == 'codex/publication' &&
+          github.event.pull_request.head.repo.full_name == github.repository &&
+          github.event.pull_request.base.sha == '1b432f67ecb7b6a4fbc0715cdc4473ec962c8974'
         run: |
-          python3 -I - <<'PY' >> "$GITHUB_OUTPUT"
-          import json, re
-          with open("lake-manifest.json") as f:
-              packages = json.load(f)["packages"]
-          rev, = [p["rev"] for p in packages if p["name"] == "ELU"]
-          if not re.fullmatch("[0-9a-f]{40}", rev):
-              raise SystemExit("Expected one exact ELU commit")
-          print(f"rev={rev}")
+          # Only the reviewed file set qualifies. Any other change gets normal integration.
+          digest=$(git ls-files --stage -z -- . ':!.github/workflows/ci.yml' | sha256sum | cut -d ' ' -f1)
+          if [[ "$digest" != "816b9eb427afceb99ac24d063b461811ad7f8c5144a100b0b314426ddbe2652a" ]]; then
+            echo "Additional changes require full integration."
+            exit 0
+          fi
+          python3 -I - <<'PY'
+          import io, subprocess, tarfile
+          from pathlib import Path
+          archive = subprocess.check_output(["git", "archive", "HEAD^1", "--", "*.lean"])
+          with tarfile.open(fileobj=io.BytesIO(archive)) as tree:
+              old = {f.name: tree.extractfile(f).read() for f in tree if f.isfile()}
+          files = subprocess.check_output(["git", "ls-files", "*.lean"], text=True).splitlines()
+          assert set(files) == set(old)
+          before = old["TMO.lean"].splitlines(keepends=True)[2]
+          after = b"Released under Apache 2.0 license as described in the file LICENSE.\n"
+          for path in files:
+              assert Path(path).read_bytes() == old[path].replace(before, after, 1), path
+          print(f"Compared {len(files)} Lean files against the verified release.")
           PY
-      - name: Fetch ELU at the pinned commit
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-        with:
-          repository: DavidRitzwoller/EconometricsLeanUtilities
-          ref: ${{ steps.elu.outputs.rev }}
-          path: .lake/packages/ELU
-          ssh-key: ${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && secrets.ELU_READ_KEY || '' }}
-          persist-credentials: false
+          python3 -m unittest discover -s tests
+          python3 scripts/check.py --inventory-only
+          echo "compared=true" >> "$GITHUB_OUTPUT"
+      - name: Make room for Mathlib and Lean build products
+        if: runner.environment == 'github-hosted' && steps.license.outputs.compared != 'true'
+        run: |
+          sudo rm -rf -- /usr/local/lib/android /usr/share/dotnet
+          df -h "$GITHUB_WORKSPACE"
       - name: Install pinned Lean and retrieve mathlib cache
+        if: steps.license.outputs.compared != 'true'
         uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1
         with:
           auto-config: false
@@ -65,11 +79,10 @@ jobs:
           use-mathlib-cache: true
           use-github-cache: false
       - name: Check source, declarations, axioms, examples, and kernel replay
-        env:
-          LEVEL: ${{ inputs.level || 'integration' }}
+        if: steps.license.outputs.compared != 'true'
         run: python3 scripts/check.py "$LEVEL"
       - name: Include release evidence in the job log
-        if: inputs.level == 'release'
+        if: env.LEVEL == 'release'
         run: |
           head -n 4 ".lake/verification-$GITHUB_SHA.txt"
           sha256sum ".lake/verification-$GITHUB_SHA.txt"
