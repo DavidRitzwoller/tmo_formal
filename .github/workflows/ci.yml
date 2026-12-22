@@ -26,50 +26,28 @@ jobs:
     timeout-minutes: 300
     env:
       LEAN_NUM_THREADS: 1
-      # Use the full release suite for the merge that first publishes this package.
-      LEVEL: ${{ inputs.level || (github.event_name == 'push' && github.event.before == '1b432f67ecb7b6a4fbc0715cdc4473ec962c8974' && 'release') || 'integration' }}
+      LEVEL: ${{ inputs.level || 'integration' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
-          fetch-depth: 2
-      - name: Compare the Apache license change with the verified sources
-        id: license
-        if: >-
-          github.event_name == 'pull_request' && github.head_ref == 'codex/publication' &&
-          github.event.pull_request.head.repo.full_name == github.repository &&
-          github.event.pull_request.base.sha == '1b432f67ecb7b6a4fbc0715cdc4473ec962c8974'
-        run: |
-          # Only the reviewed file set qualifies. Any other change gets normal integration.
-          digest=$(git ls-files --stage -z -- . ':!.github/workflows/ci.yml' | sha256sum | cut -d ' ' -f1)
-          if [[ "$digest" != "816b9eb427afceb99ac24d063b461811ad7f8c5144a100b0b314426ddbe2652a" ]]; then
-            echo "Additional changes require full integration."
-            exit 0
-          fi
-          python3 -I - <<'PY'
-          import io, subprocess, tarfile
-          from pathlib import Path
-          archive = subprocess.check_output(["git", "archive", "HEAD^1", "--", "*.lean"])
-          with tarfile.open(fileobj=io.BytesIO(archive)) as tree:
-              old = {f.name: tree.extractfile(f).read() for f in tree if f.isfile()}
-          files = subprocess.check_output(["git", "ls-files", "*.lean"], text=True).splitlines()
-          assert set(files) == set(old)
-          before = old["TMO.lean"].splitlines(keepends=True)[2]
-          after = b"Released under Apache 2.0 license as described in the file LICENSE.\n"
-          for path in files:
-              assert Path(path).read_bytes() == old[path].replace(before, after, 1), path
-          print(f"Compared {len(files)} Lean files against the verified release.")
-          PY
-          python3 -m unittest discover -s tests
-          python3 scripts/check.py --inventory-only
-          echo "compared=true" >> "$GITHUB_OUTPUT"
+          # A push may span several commits. Compare against the previous tip.
+          fetch-depth: 0
+      - name: Identify edits confined to the root README
+        id: scope
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: python3 scripts/ci_scope.py >> "$GITHUB_OUTPUT"
+      - name: Check the proof index, imports, and pins
+        if: steps.scope.outputs.readme_only == 'true'
+        run: python3 scripts/check.py --inventory-only
       - name: Make room for Mathlib and Lean build products
-        if: runner.environment == 'github-hosted' && steps.license.outputs.compared != 'true'
+        if: runner.environment == 'github-hosted' && steps.scope.outputs.readme_only != 'true'
         run: |
           sudo rm -rf -- /usr/local/lib/android /usr/share/dotnet
           df -h "$GITHUB_WORKSPACE"
       - name: Install pinned Lean and retrieve mathlib cache
-        if: steps.license.outputs.compared != 'true'
+        if: steps.scope.outputs.readme_only != 'true'
         uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1
         with:
           auto-config: false
@@ -79,7 +57,7 @@ jobs:
           use-mathlib-cache: true
           use-github-cache: false
       - name: Check source, declarations, axioms, examples, and kernel replay
-        if: steps.license.outputs.compared != 'true'
+        if: steps.scope.outputs.readme_only != 'true'
         run: python3 scripts/check.py "$LEVEL"
       - name: Include release evidence in the job log
         if: env.LEVEL == 'release'
